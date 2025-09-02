@@ -21,7 +21,7 @@ header {
     display: flex;
     align-items: center;   /* centraliza verticalmente */
     justify-content: space-between; /* logo esquerda, texto no meio */
-    background-color: #90979a;
+    background-color: #6d6d6d;
     color: #fff;
     padding: 1rem;
     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
@@ -55,7 +55,7 @@ header p {
 
 /* Navigation */
 nav {
-    background-color: #0A5C66;
+    background-color: #4e5253;
     padding: 0.8rem 2rem;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     display: flex;
@@ -104,7 +104,7 @@ aside.right-aside {
 }
 
 aside h2 {
-    color: #4CAF50;
+    color: #48494d;
     margin-top: 0;
     border-bottom: 2px solid #eee;
     padding-bottom: 10px;
@@ -126,7 +126,7 @@ aside ul li a {
 }
 
 aside ul li a:hover {
-    color: #4CAF50;
+    color: #a7a7a7;
 }
 
 /* Main Content */
@@ -140,7 +140,7 @@ aside ul li a:hover {
 }
 
 .main-content h2 {
-    color: #4CAF50;
+    color: #441b0b;
     border-bottom: 2px solid #eee;
     padding-bottom: 10px;
     margin-top: 0;
@@ -224,7 +224,7 @@ aside ul li a:hover {
 }
 
 .carousel-slide h4 {
-    color: #4CAF50;
+    color: #898b89;
     margin-top: 0;
     font-size: 1.8em;
     margin-bottom: 10px;
@@ -281,7 +281,7 @@ aside ul li a:hover {
 
 /* Footer */
 footer {
-    background-color: #0A5C66;
+    background-color: #4e5253;
     color: #fff;
     text-align: center;
     padding: 1rem 0;
@@ -526,7 +526,7 @@ footer {
     margin-right: 8px;     /* espaço entre os botões */
 }
 .tabela-usuarios th {
-    background-color: #0A5C66; /* azul do nav */
+    background-color: #303435; /* azul do nav */
     color: #fff;
     text-transform: uppercase;
     font-weight: bold;
@@ -635,4 +635,21 @@ form button:hover {
 form {
     color: #004080;
     font-weight: bold;
+}
+
+/* Estilo para os campos de senha */
+form input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: border 0.3s;
+}
+
+/* Estilo ao focar no campo de senha */
+form input[type="password"]:focus {
+    border-color: #004080; /* azul do site */
+    outline: none;
+    box-shadow: 0 0 5px rgba(0,64,128,0.3);
 }

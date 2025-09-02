@@ -6,13 +6,13 @@
     <link rel="stylesheet" href="login.css"> 
     <title>Login</title>
     <link rel="stylesheet" href="style.css"> 
-    <link rel="icon" href="Brace cup transparente.png" type="image/png">
+    <link rel="icon" href="Brace Cup new logo transparente.png" type="image/png">
 </head>
 <body>
 
 <header>
         <div class="logo-container">
-            <img src="Brace Cup transparente.png" alt="Logo Brace & Cup" class="logo">
+            <img src="Brace Cup new logo transparente.png" alt="Logo Brace & Cup" class="logo">
         </div>
         <div class="header-text">
             <h1>Brace & Cups</h1>
@@ -22,7 +22,7 @@
 
     <nav>
         <ul>
-            <li><a href="index.html">Início</a></li>
+            <li><a href="index.php">Início</a></li>
             <li><a href="carrinho.html"><img src="carrinho.png" alt="Carrinho" height="25px" width="auto"></a></li>
         </ul>
         <ul>
@@ -40,9 +40,9 @@
         <label>Senha: </label>
         <input type="password" name="senha">
         <br> <br> <br>
-        <label>Adiministrador: </label>
-        <input input type="number" name="adm" min="0" max="1" required>
-        <button type ="submit" class="btn">Cadastrar-se</button>
+        <label>Administrador: </label>
+        <input input type="number" name="admin" min="0" max="1" required>
+        <button type ="submit" class="btn">Adicionar usuario</button>
         <br> <br>
     </form>
     <footer>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alterar Usuário</title>
     <link rel="stylesheet" href="style.css"> 
-    <link rel="icon" href="Brace cup transparente.png" type="image/png">
+    <link rel="icon" href="Brace Cup new logo transparente.png" type="image/png">
 </head>
 <body>
     <?php
@@ -14,22 +14,22 @@
         $id = $_GET['id']; // recupera o id
         $varSQL =
 
-            "SELECT * FROM usuario WHERE cod_usuario = :id";
+            "SELECT * FROM usuario WHERE id_usuario = :id";
 
         $select = $conn->prepare($varSQL);
         $select->bindParam(':id', $id);
         $select->execute();
         $linha = $select->fetch(); // não tem while, é 1 linha
 
-        $id = $linha['cod_usuario'];
+        $id = $linha['id_usuario'];
         $nome = $linha['nome'];
         $email = $linha['email'];
         $senha = $linha['senha'];
-        $adm =  $linha['adm'];
+        $adm =  $linha['admin'];
     ?>
     <header>
         <div class="logo-container">
-            <img src="Brace Cup transparente.png" alt="Logo Brace & Cup" class="logo">
+            <img src="Brace Cup new logo transparente.png" alt="Logo Brace & Cup" class="logo">
         </div>
         <div class="header-text">
             <h1>Brace & Cups</h1>
@@ -62,11 +62,11 @@
             <section class="intro-section">
                 <h2>Alterar Usuário</h2>
                 <form method='post' action='updateUsuarios.php'>
-                    <input type='hidden' name='cod_usuario' value='<?php echo $id; ?>'>
+                    <input type='hidden' name='id_usuario' value='<?php echo $id; ?>'>
                     Nome: <input type="text" name="nome" value='<?php echo $nome; ?>'required><br>
                     Email: <input type="email" name="email" value='<?php echo $email; ?>'required><br>
                     Senha: <input type="text" name="senha" value="<?php echo $senha; ?>"required><br>
-                    Admin (0 ou 1): <input type="number" name="adm" min="0" max="1" value="<?php echo $adm ?>" required><br>
+                    Admin (0 ou 1): <input type="number" name="admin" min="0" max="1" value="<?php echo $adm ?>" required><br>
                     <button type="submit">Salvar Alterações</button>
                 </form>
             </section>

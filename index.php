@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Página inicial</title>
     <link rel="stylesheet" href="style.css"> 
-    <link rel="icon" href="Brace cup transparente.png" type="image/png">
+    <link rel="icon" href="Brace Cup new logo transparente.png" type="image/png">
 </head>
 <body>
+
     <header>
         <div class="logo-container">
-            <img src="Brace Cup transparente.png" alt="Logo Brace & Cup" class="logo">
+            <img src="Brace Cup new logo transparente.png" alt="Logo Brace & Cup" class="logo">
         </div>
         <div class="header-text">
             <h1>Brace & Cups</h1>

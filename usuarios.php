@@ -13,12 +13,12 @@ $usuarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Usuários</title>
     <link rel="stylesheet" href="style.css"> 
-    <link rel="icon" href="Brace cup transparente.png" type="image/png">
+    <link rel="icon" href="Brace Cup new logo transparente.png" type="image/png">
 </head>
 <body>
 <header>
     <div class="logo-container">
-        <img src="Brace Cup transparente.png" alt="Logo Brace & Cup" class="logo">
+        <img src="Brace Cup new logo transparente.png" alt="Logo Brace & Cup" class="logo">
     </div>
     <div class="header-text">
         <h1>Brace & Cups</h1>
@@ -28,7 +28,7 @@ $usuarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <nav>
     <ul>
-        <li><a href="index.html">Início</a></li>
+        <li><a href="index.php">Início</a></li>
         <li><a href="carrinho.html"><img src="carrinho.png" alt="Carrinho" height="25px"></a></li>
     </ul>
     <ul>
@@ -68,13 +68,13 @@ $usuarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <tbody>
                 <?php foreach($usuarios as $user): ?>
                     <tr>
-                        <td><?= htmlspecialchars($user['cod_usuario']) ?></td>
+                        <td><?= htmlspecialchars($user['id_usuario']) ?></td>
                         <td><?= htmlspecialchars($user['nome']) ?></td>
                         <td><?= htmlspecialchars($user['email']) ?></td>
-                        <td><?= htmlspecialchars($user['adm']) ?></td>
+                        <td><?= htmlspecialchars($user['admin']) ?></td>
                         <td class="acoes">
-                            <a href="alterarUsuario.php?id=<?= $user['cod_usuario'] ?>" class="btn-edit">Editar</a>
-                            <a href="deleteUsuario.php?id=<?= $user['cod_usuario'] ?>" class="btn-delete" onclick="return confirm('Tem certeza?')">Excluir</a>
+                            <a href="alterarUsuario.php?id=<?= $user['id_usuario'] ?>" class="btn-edit">Editar</a>
+                            <a href="deleteUsuario.php?id=<?= $user['id_usuario'] ?>" class="btn-delete" onclick="return confirm('Tem certeza?')">Excluir</a>
                         </td>
                     </tr>
                 <?php endforeach; ?>

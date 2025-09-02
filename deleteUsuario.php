@@ -4,7 +4,7 @@
     $id = $_GET['id'];
     $varSQL =
     
-    "DELETE FROM usuario WHERE cod_usuario = :id";
+    "DELETE FROM usuario WHERE id_usuario = :id";
     
     $delete = $conn->prepare($varSQL);
     $delete->bindParam(':id', $id);

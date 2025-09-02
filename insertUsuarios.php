@@ -4,20 +4,20 @@
     $conn = conecta();
     $varSQL =
 
-    "insert into usuario (nome,email,senha,adm)
+    "INSERT INTO usuario (nome,email,senha,admin)
 
-    values (:nome,:email,:senha,:adm)";
+    VALUES (:nome,:email,:senha,:admin)";
 
     $select = $conn->prepare($varSQL);
     $select->bindParam(':nome', $_POST['nome']);
     $select->bindParam(':email', $_POST['email']);
     $select->bindParam(':senha', $_POST['senha']);
     
-     if (isset($_POST['adm']) && $_POST['adm'] !== "") {
-        $select->bindParam(':adm', $_POST['adm']);
+     if (isset($_POST['admin']) && $_POST['admin'] !== "") {
+        $select->bindParam(':admin', $_POST['admin']);
     } else {
-        $_POST['adm'] = 0; // força um valor falso dentro do próprio POST
-        $select->bindParam(':adm', $_POST['adm']);
+        $_POST['admin'] = 0; // força um valor falso dentro do próprio POST
+        $select->bindParam(':admin', $_POST['admin']);
     }
 
     $select->execute();
