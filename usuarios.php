@@ -16,37 +16,10 @@ $usuarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <link rel="icon" href="Brace Cup new logo transparente.png" type="image/png">
 </head>
 <body>
-<header>
-    <div class="logo-container">
-        <img src="Brace Cup new logo transparente.png" alt="Logo Brace & Cup" class="logo">
-    </div>
-    <div class="header-text">
-        <h1>Brace & Cups</h1>
-        <p>E-commerce</p>
-    </div>
-</header>
-
-<nav>
-    <ul>
-        <li><a href="index.php">Início</a></li>
-        <li><a href="carrinho.html"><img src="carrinho.png" alt="Carrinho" height="25px"></a></li>
-    </ul>
-    <ul>
-        <li><a href="cadastro.php">Cadastra-se</a></li>
-        <li><a href="login.php">Login</a></li>
-    </ul>
-</nav>
+<?php include 'header.php'; ?>
 
 <div class="container">
-    <aside class="left-aside">
-        <h2>Mais informações</h2>
-        <ul>
-            <li><a href="sobreNos.html">Sobre nós</a></li>
-            <li><a href="english.html">Ajuda</a></li>
-            <li><a href="japanese.html">Redes sociais</a></li>
-        </ul>
-    </aside>
-
+    
     <main class="main-content">
         <section class="intro-section">
             <h2>Usuários cadastrados</h2>

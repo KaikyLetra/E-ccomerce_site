@@ -1,201 +1,523 @@
+/* Importação da fonte do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Antic+Didone&display=swap');
+
 /* Geral */
 body {
-    font-family: 'Arial', sans-serif;
+    font-family: 'Antic Didone', serif; /* Aplica a fonte a todos os textos */
     margin: 0;
     padding: 0;
-    background-color: #f4f4f4;
-    color: #333;
+    background-color: #ffd9c2; /* Fundo pêssego/bege claro da imagem */
+    color: #402E2A; /* Cor de texto mais escura para contraste */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .container {
-    display: flex;
-    justify-content: space-between;
-    margin: 20px auto;
+    width: 100%;
     max-width: 1200px;
-    gap: 20px;
     padding: 0 20px;
+    box-sizing: border-box;
 }
 
 /* Header */
 header {
+    width: 100%;
     display: flex;
-    align-items: center;   /* centraliza verticalmente */
-    justify-content: space-between; /* logo esquerda, texto no meio */
-    background-color: #6d6d6d;
-    color: #fff;
-    padding: 1rem;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    position: relative;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 50px; /* Ajuste para o espaçamento da imagem */
+    box-sizing: border-box;
 }
 
-header .logo {
-    height: 60px; /* ajusta o tamanho da logo */
-    width: auto;
+.logo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
-/* Centralizar o texto mesmo com a logo presente */
-header .header-text {
-    position: absolute; /* tira do fluxo */
-    left: 50%;
-    transform: translateX(-50%); /* centraliza horizontalmente */
-    text-align: center;
+.logo-section .logo {
+    height: 150px; /* Defina a altura desejada para a sua imagem de logo */
+    width: auto; /* Mantém a proporção original da imagem */
+    max-width: 200px; /* Garante que a logo não fique gigante em telas muito largas */
+    object-fit: contain; /* Redimensiona a imagem para caber no contêiner mantendo a proporção */
 }
 
-header h1 {
-    margin: 0;
-    font-size: 2.5em;
-    animation: fadeInDown 1s ease-out;
+.logo-section .logo-text { /* Nova classe se a logo for um texto e não uma imagem */
+    font-family: 'serif'; /* Mantenha 'serif' se for um texto para o logo "DC" */
+    font-size: 3em;
+    font-weight: bold;
+    color: #402E2A;
+    line-height: 0.8;
 }
 
-header p {
+.logo-section .logo-subtitle {
+    font-size: 0.7em;
+    color: #402E2A;
     margin-top: 5px;
-    font-size: 1.1em;
-    animation: fadeInUp 1s ease-out;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
 /* Navigation */
 nav {
-    background-color: #4e5253;
-    padding: 0.8rem 2rem;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end; /* Alinha os itens à direita */
     align-items: center;
+    gap: 15px;
 }
 
-nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.nav-buttons {
     display: flex;
+    gap: 10px;
 }
 
-nav ul li {
-    margin: 0 15px;
-}
-
-nav ul li a {
+.nav-buttons a {
+    background-color: #8f6e5a; /* Cor dos botões de navegação */
     color: #fff;
     text-decoration: none;
     font-weight: bold;
-    padding: 5px 10px;
-    transition: color 0.3s ease, background-color 0.3s ease;
-    border-radius: 5px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    transition: background-color 0.3s ease;
 }
 
-nav ul li a:hover {
-    color: #ffd700;
-    background-color: #777;
+.nav-buttons a:hover {
+    background-color: #8C7B74;
 }
 
-/* Aside */
-aside {
-    background-color: #fff;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    flex: 1;
-    min-width: 200px;
-    animation: slideInLeft 0.8s ease-out;
+.cart-icon {
+    position: relative;
+    font-size: 2em;
+    color: #402E2A;
 }
 
-aside.right-aside {
-    animation: slideInRight 0.8s ease-out;
+.cart-icon .cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #E63946; /* Cor de destaque para a contagem */
+    color: white;
+    font-size: 0.6em;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 5px;
 }
 
-aside h2 {
-    color: #48494d;
-    margin-top: 0;
-    border-bottom: 2px solid #eee;
-    padding-bottom: 10px;
+.profile-icon {
+    font-size: 2em;
+    color: #402E2A;
+    margin-left: 10px;
 }
 
-aside ul {
-    list-style: none;
-    padding: 0;
+.main-content {
+    background-color: transparent; /* Remove o fundo branco da imagem anterior */
+    box-shadow: none; /* Remove a sombra */
+    text-align: left; /* Alinha o texto à esquerda */
+    padding: 50px 0;
 }
 
-aside ul li {
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 50px;
+}
+
+.main-header h1 {
+    font-size: 2.5em;
+    font-weight: normal;
+    color: #402E2A;
+    margin: 0;
+    max-width: 50%;
+}
+
+.main-title-box {
+    background-color: #A08C86; /* Cor do fundo da caixa */
+    color: white;
+    padding: 15px 40px;
+    border-radius: 10px;
+    font-size: 2em;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transform: rotate(-5deg); /* Gira levemente a caixa, como na imagem */
+}
+
+.main-title-box span {
+    white-space: nowrap;
+}
+
+.welcome-message h1 {
+    /* 'font-family: serif' foi removido aqui pois a fonte agora é herdada do 'body' */
+    font-size: 3em;
+    color: #000000;
     margin-bottom: 10px;
 }
 
-aside ul li a {
-    text-decoration: none;
-    color: #555;
-    transition: color 0.3s ease;
-}
-
-aside ul li a:hover {
-    color: #a7a7a7;
-}
-
-/* Main Content */
-.main-content {
-    background-color: #fff;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    flex: 3;
-    animation: fadeIn 1s ease-out;
-}
-
-.main-content h2 {
-    color: #441b0b;
-    border-bottom: 2px solid #eee;
-    padding-bottom: 10px;
+.welcome-message p {
+    font-size: 1.2em;
+    color: #402E2A;
     margin-top: 0;
 }
 
-.main-content h3 {
-    color: #666;
-    margin-top: 25px;
-}
-
-.main-content p {
-    line-height: 1.6;
-    margin-bottom: 15px;
-}
-
-.content-img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
-    margin: 15px 0;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease-in-out;
-}
-
-.content-img:hover {
-    transform: scale(1.02);
-}
-
-/* Homepage specific styles */
-.intro-section {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-/* --- Carousel Styles --- */
-.carousel-section {
+.product-selection {
+    display: flex;
+    justify-content: center;
+    gap: 80px; /* Espaço entre os tipos de produtos */
     margin-top: 40px;
+}
+
+.products-grid {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    width: 100%;
+}
+
+.product-item {
     text-align: center;
 }
 
-.carousel-container {
-    max-width: 100%;
-    width: 100%;
-    height: auto;
-    padding: 0 10px;
+.product-item h2 {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #402E2A;
+    margin-bottom: 20px;
+}
+.product-image {
+    width: 250px; /* Tamanho do quadrado */
+    height: 250px;
+    background-color: #8f6e5a; /* Cor do fundo do quadrado */
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px; /* Espaço interno para a imagem */
     box-sizing: border-box;
-    margin: 20px auto;
-    position: relative;
-    min-height: 420px;
+    transition: transform 0.3s ease;
+    overflow: hidden; /* Garante que a imagem não transborde */
 }
 
-.carousel-slide {
-    display: block;
+.product-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Redimensiona a imagem para caber no contêiner mantendo a proporção */
+}
+
+.product-image:hover {
+    transform: scale(1.05);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .logo-section, nav {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 15px;
+    }
+
+    .product-selection {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+}
+
+/* Página de Ajuda */
+.main-content.ajuda {
+    text-align: center;
+    padding: 50px 0;
+}
+
+.help-section {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.help-intro {
+    font-size: 1.5em;
+    color: #402E2A;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-item {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+}
+
+.contact-name {
+    background-color: #402E2A;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    min-width: 150px;
+    text-align: right;
+}
+
+.contact-item a {
+    color: #000000; /* Cor do texto */
+    padding: 10px 20px; /* Espaçamento interno */
+    border-radius: 20px; /* Bordas arredondadas */
+    text-decoration: none; /* Remove o sublinhado padrão */
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.contact-item a:hover {
+    background-color: #8C7B74; /* Escurece a cor no hover */
+}
+
+/* Responsividade para a página de Ajuda */
+@media (max-width: 768px) {
+    .help-intro {
+        font-size: 1.2em;
+    }
+
+    .contact-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 5px;
+    }
+
+    .contact-name {
+        min-width: auto;
+        padding: 8px 15px;
+    }
+}
+
+/* Página de Cadastro */
+.main-content {
+    flex-grow: 1; /* Faz com que a seção de conteúdo principal ocupe o espaço restante */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; /* Centraliza o conteúdo verticalmente */
+    padding: 50px 0;
+    text-align: center;
+}
+
+.cadastro-section {
+    position: relative;
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+.cadastro-title {
+    font-size: 2.5em;
+    color: #402E2A;
+    margin-bottom: 20px;
+}
+
+.back-link {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 1.2em;
+    color: #402E2A;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+form {
+    background-color: #8f6e5a;
+    padding: 50px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+form input {
+    background-color: white;
+    color: #402E2A;
+    padding: 15px 25px;
+    border-radius: 30px;
+    border: none;
+    width: 80%;
+    max-width: 300px;
+    font-size: 1em;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+form input::placeholder {
+    color: #aaa;
+    text-align: center;
+}
+
+form .btn {
+    background-color: black;
+    color: white;
+    padding: 15px 40px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+form .btn:hover {
+    background-color: #333;
+}
+
+.login-section {
+    position: relative;
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+.login-title {
+    font-size: 2.5em;
+    color: #402E2A;
+    margin-bottom: 20px;
+}
+
+/* --- NOVAS REGRAS PARA A PÁGINA "SOBRE NÓS" --- */
+
+/* Altera a cor de fundo apenas na página "Sobre nós" */
+body.sobre-nos-body {
+    background-color: #ffd9c2;
+}
+
+/* Define o layout de duas colunas para o container na página "Sobre nós" */
+.sobre-nos-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 50px;
+    max-width: 1200px;
+    padding: 20px;
+}
+
+.sobre-nos-aside {
+    background-color: #d1b1a7;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 20px; /* Reduzindo o padding interno */
+    flex: 0 0 200px; /* Reduzindo a largura fixa para 200px */
+    text-align: center;
+    color: #402E2A;
+    /* Adicionado margin-right para afastar um pouco mais do carrossel, se desejar */
+    /* margin-right: 30px; */ 
+}
+
+.sobre-nos-aside h2 {
+    color: #402E2A;
+    font-size: 1.5em; /* Reduzindo o tamanho da fonte do título */
+    margin-bottom: 15px; /* Ajustando a margem */
+    border-bottom: none;
+}
+
+.social-box p {
+    font-family: 'Arial', sans-serif;
+    font-size: 1em; /* Reduzindo o tamanho da fonte do texto */
+    font-weight: bold;
+    color: #402E2A;
+    margin-top: 8px; /* Ajustando a margem */
+}
+
+.instagram-logo {
+    width: 35px; /* Reduzindo o tamanho da logo do Instagram */
+    height: auto;
+    margin-bottom: 8px; /* Ajustando a margem */
+}
+
+
+.social-box p {
+    font-family: 'Arial', sans-serif;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #402E2A;
+    margin-top: 10px;
+}
+
+.instagram-logo {
+    width: 40px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+/* Estiliza o conteúdo principal (main) da página "Sobre nós" */
+.sobre-nos-main {
+    background-color: transparent;
+    box-shadow: none;
+    padding: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.sobre-nos-main .intro-section {
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.sobre-nos-main .intro-section h2 {
+    color: #402E2A;
+    font-size: 2.5em;
+    border-bottom: none;
+    margin-bottom: 10px;
+}
+
+.sobre-nos-main .intro-section p {
+    color: #402E2A;
+    font-size: 1.2em;
+    line-height: 1.5;
+}
+
+/* Estilos do Carrossel para a página "Sobre Nós" */
+.sobre-nos-main .carousel-section {
+    width: 100%;
+    margin-top: 0;
+}
+
+.sobre-nos-main .carousel-container {
+    max-width: 500px;
+    height: 400px;
+    margin: 20px auto;
+    background-color: transparent;
+    box-shadow: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.sobre-nos-main .carousel-slide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     position: absolute;
     width: 100%;
+    height: 100%;
     top: 0;
     left: 0;
     opacity: 0;
@@ -203,298 +525,117 @@ aside ul li a:hover {
     z-index: 1;
 }
 
-.carousel-slide.active {
-    opacity: 1;
-    z-index: 10;
-}
-.carousel-slide.active {
+.sobre-nos-main .carousel-slide.active {
     opacity: 1;
     z-index: 10;
 }
 
-.carousel-slide img {
-    width: 100%;
-    max-width: 504px; /* Largura máxima para desktop */
-    height: 257px; /* Altura fixa para desktop */
+/* Imagens quadradas 1:1, como solicitado */
+.sobre-nos-main .carousel-slide img {
+    width: 200px;
+    height: 200px;
+    border-radius: 0;
     object-fit: cover;
-    object-position: center;
-    border-radius: 5px;
-    margin-bottom: 15px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-.carousel-slide h4 {
-    color: #898b89;
-    margin-top: 0;
-    font-size: 1.8em;
-    margin-bottom: 10px;
-}
-
-.carousel-slide p {
-    font-size: 1.0em;
-    color: #666;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
     margin-bottom: 20px;
 }
 
-.carousel-btn {
+.sobre-nos-main .carousel-slide h4 {
+    font-size: 1.8em;
+    color: #402E2A;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.sobre-nos-main .carousel-slide p {
+    font-size: 1em;
+    color: #402E2A;
+    line-height: 1.6;
+    max-width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sobre-nos-main .carousel-btn {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(64, 46, 42, 0.7);
     color: white;
     border: none;
-    padding: 15px 10px;
+    padding: 12px 18px;
     cursor: pointer;
-    font-size: 1.5em;
+    font-size: 1.8em;
     border-radius: 5px;
     transition: background-color 0.3s ease;
     z-index: 100;
 }
 
-.carousel-btn:hover {
-    background-color: rgba(0, 0, 0, 0.8);
-}
-
-.carousel-btn.prev {
+.sobre-nos-main .carousel-btn.prev {
     left: 10px;
 }
 
-.carousel-btn.next {
+.sobre-nos-main .carousel-btn.next {
     right: 10px;
 }
 
-.btn {
-    display: inline-block;
-    background-color: #00a2ff;
-    color: white;
-    padding: 10px 20px;
-    text-decoration: none;
-    border-radius: 5px;
-    margin-top: 15px;
-    transition: background-color 0.3s ease;
+.sobre-nos-main .carousel-btn:hover {
+    background-color: rgba(64, 46, 42, 0.9);
 }
 
-.btn:hover {
-    background-color: #45a049;
-}
-
-
-/* Footer */
-footer {
-    background-color: #4e5253;
-    color: #fff;
-    text-align: center;
-    padding: 1rem 0;
-    margin-top: 30px;
-    box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
-}
-
-.main-content.centralizado {
-    text-align: center; /* centraliza textos */
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* centraliza imagens e botões */
-}
-
-.main-content.centralizado img.content-img {
-    margin: 10px 0; /* espaçamento vertical */
-}
-
-.main-content.centralizado .btn {
-    margin: 10px auto; /* centraliza botão horizontalmente */
-}
-
-
-/* Animations */
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes fadeInDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slideInLeft {
-    from { opacity: 0; transform: translateX(-50px); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes slideInRight {
-    from { opacity: 0; transform: translateX(50px); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
-
-/*Telas menores que 768px*/
+/* Responsividade para a página "Sobre Nós" */
 @media (max-width: 768px) {
-    .container {
+    .sobre-nos-container {
         flex-direction: column;
-        padding: 0 15px;
-    }
-
-    aside {
-        margin-bottom: 20px;
-        animation: none;
-    }
-
-    aside.right-aside {
-        animation: none;
-    }
-
-    /* Ajustes para o Header */
-    header h1 {
-        font-size: 2em; /* Diminui um pouco o tamanho da fonte */
-    }
-
-    header p {
-        font-size: 1em;
-    }
-
-    /* Ajustes para a Navegação */
-    /* Mantém a navegação em linha mesmo em telas menores */
-    nav {
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        justify-content: space-between;
         align-items: center;
-        overflow-x: auto; /* permite rolagem horizontal se necessário */
-        padding: 10px;
-    }
-    
-
-    nav ul {
-        flex-direction: row !important;
-        flex-wrap: nowrap;
-        align-items: center;
-        gap: 15px;
-        padding: 0;
-        margin: 0;
-    }
-    
-
-    nav ul li {
-        margin: 0 10px;
-        white-space: nowrap;
-    }
-    
-    nav ul li a {
-        display: inline-block;
-        width: auto;
-        text-align: center;
-        padding: 5px 10px;
-    }   
-    
-
-
-    .main-content {
-        padding: 20px;
-        animation: none;
+        gap: 30px;
     }
 
-    .main-content h2,
-    .main-content h3 {
-        font-size: 1.5em; /* Ajusta tamanho dos títulos */
-    }
-
-    /* Ajustes para Imagens Gerais do Conteúdo */
-    .content-img {
-        margin: 10px 0; /* Ajusta margem */
-    }
-
-    /* Ajustes para o Carrossel (Regras mais fortes e fluidas) */
-    .carousel-container {
+    sobre-nos-aside {
+        flex: auto;
         width: 100%;
-        max-width: 100%;
+        max-width: 250px; /* Limita a largura da sidebar em mobile */
+        padding: 15px; /* Reduz padding em mobile */
+        margin-bottom: 20px;
+        order: -1;
+    }
+
+    .sobre-nos-aside h2 {
+        font-size: 1.3em; /* Ajusta o tamanho do título em mobile */
+    }
+
+    .social-box p {
+        font-size: 0.9em; /* Ajusta o tamanho do texto em mobile */
+    }
+
+    .instagram-logo {
+        width: 30px; /* Ajusta o tamanho da logo em mobile */
+    }
+
+    .sobre-nos-main {
         padding: 0 10px;
-        box-sizing: border-box;
-        margin: 20px auto;
-        position: relative;
-        overflow: hidden; /* evita vazamento visual */
-    }
-    .carousel-slide {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    opacity: 0;
-    transition: opacity 0.8s ease-in-out;
-    z-index: 1;
-}
-
-.carousel-slide.active {
-    opacity: 1;
-    z-index: 10;
-}
-
-
-    .carousel-slide img {
-        width: 100% !important;
-        height: auto !important;
-        max-width: 100% !important;
     }
 
-    .carousel-slide h4 {
-        font-size: 1.5em; /* Ajuste de tamanho de fonte para mobile */
+    .sobre-nos-main .carousel-container {
+        height: 350px;
     }
 
-    .carousel-slide p {
-        font-size: 0.9em; /* Ajuste de tamanho de fonte para mobile */
+    .sobre-nos-main .carousel-slide img {
+        width: 150px;
+        height: 150px;
     }
 
-    .carousel-btn {
-        padding: 10px 8px;
-        font-size: 1.2em;
-    }
-}
-
-/* Telas muito pequenas (celulares menores) */
-@media (max-width: 480px) {
-    header h1 {
-        font-size: 1.6em;
+    .sobre-nos-main .carousel-slide h4 {
+        font-size: 1.5em;
     }
 
-    header p {
+    .sobre-nos-main .carousel-slide p {
         font-size: 0.9em;
     }
 
-    .main-content {
-        padding: 15px;
-    }
-
-    .main-content h2,
-    .main-content h3 {
-        font-size: 1.3em;
-    }
-
-    .carousel-slide h4 {
-        font-size: 1.3em; /* Ajuste de tamanho de fonte para mobile muito pequeno */
-    }
-
-    .carousel-slide p {
-        font-size: 0.85em; /* Ajuste de tamanho de fonte para mobile muito pequeno */
-    }
-
-    .carousel-btn {
-        padding: 8px 6px;
-        font-size: 1em;
-    }
-
-    .btn { /* Botões "Saiba Mais" */
-        padding: 8px 15px;
-        font-size: 0.9em;
-    }
-
-    .carousel-slide img {
-        width: 100% !important;
-        height: auto !important;
-        max-width: 100% !important;
+    .sobre-nos-main .carousel-btn {
+        padding: 8px 12px;
+        font-size: 1.5em;
     }
 }
 
@@ -513,20 +654,20 @@ footer {
 
 .tabela-usuarios th, 
 .tabela-usuarios td {
-    padding: 16px 20px;   /* mais espaço interno */
+    padding: 16px 20px;    /* mais espaço interno */
     border-bottom: 1px solid #ddd;
 }
 
 .tabela-usuarios tr {
-    line-height: 1.6;     /* aumenta altura da linha */
+    line-height: 1.6;        /* aumenta altura da linha */
 }
 
 .tabela-usuarios td a {
     display: inline-block; /* garante que fiquem lado a lado */
-    margin-right: 8px;     /* espaço entre os botões */
+    margin-right: 8px;      /* espaço entre os botões */
 }
 .tabela-usuarios th {
-    background-color: #303435; /* azul do nav */
+    background-color: #8f6e5a; /* Cor de fundo do cabeçalho da tabela */
     color: #fff;
     text-transform: uppercase;
     font-weight: bold;
@@ -543,15 +684,15 @@ footer {
 
 /* Botões de ação */
 .btn-add, .btn-edit, .btn-delete {
-    display: inline-block;   /* garante que fiquem lado a lado */
-    margin: 0 5px;           /* espaçamento lateral */
+    display: inline-block;    /* garante que fiquem lado a lado */
+    margin: 0 5px;            /* espaçamento lateral */
     padding: 6px 12px;
     border-radius: 5px;
     text-decoration: none;
     font-weight: bold;
     font-size: 14px;
     text-align: center;
-    white-space: nowrap;     /* evita quebrar em 2 linhas */
+    white-space: nowrap;    /* evita quebrar em 2 linhas */
 }
 
 .btn-add {
@@ -579,77 +720,4 @@ footer {
 
 .btn-delete:hover {
     background-color: #c82333;
-}
-
-/* ===== FORMULÁRIO (Alterar Usuário) ===== */
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px; /* espaço entre os campos */
-    background: #f9f9f9;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    max-width: 500px;
-    margin: 20px auto;
-}
-
-form br {
-    display: none; /* remove as quebras <br> pra alinhar com gap */
-}
-
-form input[type="text"],
-form input[type="email"],
-form input[type="number"] {
-    width: 100%;
-    padding: 10px;
-    font-size: 15px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    transition: border 0.3s;
-}
-
-form input:focus {
-    border-color: #004080; /* azul do site */
-    outline: none;
-    box-shadow: 0 0 5px rgba(0,64,128,0.3);
-}
-
-form button {
-    background-color: #004080; /* azul do site */
-    color: white;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: background 0.3s, transform 0.1s;
-}
-
-form button:hover {
-    background-color: #0066cc;
-    transform: scale(1.02);
-}
-
-/* texto antes dos inputs (Nome:, Email:, etc.) */
-form {
-    color: #004080;
-    font-weight: bold;
-}
-
-/* Estilo para os campos de senha */
-form input[type="password"] {
-    width: 100%;
-    padding: 10px;
-    font-size: 15px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    transition: border 0.3s;
-}
-
-/* Estilo ao focar no campo de senha */
-form input[type="password"]:focus {
-    border-color: #004080; /* azul do site */
-    outline: none;
-    box-shadow: 0 0 5px rgba(0,64,128,0.3);
 }
