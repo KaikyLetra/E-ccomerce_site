@@ -15,8 +15,8 @@
         <section class="login-section">
             <h1 class="login-title">Login de usuario</h1>
 
-            <form method="POST" action="login.php">
-                <input type="email" name="usuario" placeholder="email" required>
+            <form method="POST">
+                <input type="email" name="email" placeholder="email" required>
                 <input type="password" name="senha" placeholder="senha" required>
                 <button type="submit" class="btn">Fazer login</button>
                 <a href="#">Esqueceu a senha?</a>
@@ -25,32 +25,49 @@
         </section>
     </main>
 
-    <?php 
-        include "util.php";
-        session_start();
+    <?php
+         
+         if ( $_POST ) {
+            include "util.php";
+            session_start();
 
-        if ($_POST) {
-            $usuario = $_POST['usuario'];
+            $email = $_POST['email'];
+            $conn = conecta();
+
+			$select = $conn->prepare("select nome,senha,admin 
+                                      from usuario 
+                                      where email=:email");
+
+            $select->bindParam(":email",$email);
+
+
+            /*
+             OBSERVACAO, ao adotarmos criptografia na senha, 
+             lembre que insertUsuario.php precisara passar por uma melhoria:
+             (...)
+              $senhaCripto = password_hash($senha,PASSWORD_DEFAULT);
+              $insert->bindParams(":senha",$senhaCripto);
+             (...)
+            */
+
             $senha   = $_POST['senha'];
 
-            $conn = conecta();
-            $select = $conn->prepare("select nome from usuario where email=:usuario and senha=:senha");
-            $select->bindParam(":usuario", $usuario);
-            $select->bindParam(":senha", $senha);
             $select->execute();
             $linha = $select->fetch();
-
-            if ($linha['nome'] != "") {
-                echo "<br>Conectado!";
+            
+            if ( password_verify($senha,$linha['senha']) ) {
                 $_SESSION['statusConectado'] = true;
+                $_SESSION['admin'] = $linha['admin'];
                 $_SESSION['login'] = $linha['nome'];
             } else {
-                echo "<br>Não conectado!";
                 $_SESSION['statusConectado'] = false;
+                $_SESSION['admin'] = false;
                 $_SESSION['login'] = "";
             }
-            header("location: index.php");
-        }
+            
+            header("location: index.php");            
+                        
+         }       
     ?>
     
     <?php include 'footer.php'; ?>

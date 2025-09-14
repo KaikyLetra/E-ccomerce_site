@@ -27,6 +27,8 @@ $usuarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         <h2>Lista de Usuários</h2>
         <a href="adicionarUsuario.php" class="btn-add">Adicionar Usuário</a>
+        <br>
+        <a href="insertAdmin.php" class="btn-add">Adicionar Adiministrador</a>
 
         <table class="tabela-usuarios">
             <thead>

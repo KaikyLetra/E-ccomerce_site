@@ -20,7 +20,6 @@
                 <input type="text" name="nome" placeholder="nome" required>
                 <input type="email" name="email" placeholder="email" required>
                 <input type="password" name="senha" placeholder="senha" required>
-                <input type="number" name="admin" min="0" max="1" placeholder="admin" required>
                 <button type="submit" class="btn">Adicionar usuário</button>
             </form>
         </section>
