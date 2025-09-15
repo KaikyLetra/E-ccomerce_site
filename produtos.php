@@ -1,0 +1,92 @@
+<?php
+include "util.php";
+$conn = conecta();
+
+// Busca usuários
+$stmt = $conn->query("SELECT * FROM produto");
+$produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="icon" href="Brace Cup new logo transparente.png" type="image/png">
+</head>
+<body>
+    
+<?php 
+    include 'header.php'; 
+    if ( $_SESSION['admin'] == false )
+    {
+        header("Location: index.php");
+    }
+?>
+
+
+<div class="container">
+    
+    <main class="main-content">
+        <section class="intro-section">
+            <h2>Produtos</h2>
+        </section>
+
+        <h2>Lista de Produtos</h2>
+        <a href="adicionarProduto.php" class="btn-add">Adicionar Produto</a>
+
+        <table class="tabela-usuarios">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>DESCRIÇÃO</th>
+                    <th>VARIANTE</th>
+                    <th>COR</th>
+                    <th>VALOR UNITÁRIO</th>
+                    <th>EXCLUIDO</th>
+                    <th>DATA DE EXCLUSAO</th>
+                    <th>IMAGEM</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach($produtos as $produto): ?>
+                    <tr>
+                        <td hidden><?= $varFoto = "imagens/".$produto['nome'].$produto['id_produto'].".jpg";?></td>
+                        <td><?= htmlspecialchars($produto['id_produto']) ?></td>
+                        <td><?= htmlspecialchars($produto['nome']) ?></td>
+                        <td><?= htmlspecialchars($produto['descricao']) ?></td>
+                        <td><?= htmlspecialchars($produto['variante']) ?></td>
+                        <td><?= htmlspecialchars($produto['cor']) ?></td>
+                        <td><?= htmlspecialchars($produto['valor_unitario']) ?></td>
+                        <td><?= htmlspecialchars($produto['excluido']) ?></td>
+                        <td><?= htmlspecialchars($produto['data_exclusao']) ?></td>
+                        <td><img src='<?= $varFoto?>' width=80></td>
+                        <td class="acoes">
+                            <a href="alterarProduto.php?id=<?= $produto['id_produto'] ?>" class="btn-edit">Editar</a>
+                            <a href="deleteProduto.php?id=<?= $produto['id_produto'] ?>" class="btn-delete" onclick="return confirm('Tem certeza?')">Excluir</a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+
+    </main>
+
+    <aside class="right-aside">
+        <h2>Sobre o Adiministrador</h2>
+        <p>Aqui você gerencia todos os usuários cadastrados.</p>
+        <p>Você pode adicionar novos usuários, alterar dados de usuários e apagar dados de registros de usuários.</p>
+        <p>Como Adiministrador, você tem o poder de promover novos moderadores.</p>
+        <p>Utilize-se essa ferramenta com responsabilidade.</p>
+    </aside>
+</div>
+
+<footer>
+    <p>&copy; Site produzido pela Brace & Cups. Integrantes: Kaiky Letra, João Guilherme, José Ricardo, Henri Alessandro e Arthur Augusto. Todos os direitos reservados.</p>
+</footer>
+
+<script src="scripts.js"></script>
+</body>
+</html>

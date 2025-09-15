@@ -642,7 +642,8 @@ body.sobre-nos-body {
 /* Estilo para a tabela de usuários */
 .tabela-usuarios {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;   /* permite bordas arredondadas */
+    border-spacing: 0;
     margin: 20px 0;
     font-size: 16px;
     text-align: left;
@@ -652,25 +653,23 @@ body.sobre-nos-body {
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
-.tabela-usuarios th, 
-.tabela-usuarios td {
-    padding: 16px 20px;    /* mais espaço interno */
-    border-bottom: 1px solid #ddd;
-}
-
-.tabela-usuarios tr {
-    line-height: 1.6;        /* aumenta altura da linha */
-}
-
-.tabela-usuarios td a {
-    display: inline-block; /* garante que fiquem lado a lado */
-    margin-right: 8px;      /* espaço entre os botões */
-}
+/* Cabeçalho */
 .tabela-usuarios th {
-    background-color: #8f6e5a; /* Cor de fundo do cabeçalho da tabela */
+    background-color: #8f6e5a;
     color: #fff;
     text-transform: uppercase;
     font-weight: bold;
+    padding: 14px 18px;
+    white-space: nowrap; /* evita quebrar texto longo */
+}
+
+/* Linhas */
+.tabela-usuarios td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #ddd;
+    vertical-align: middle; /* centraliza imagem e botões */
+    max-width: 200px;       /* impede células gigantes */
+    word-wrap: break-word;  /* quebra descrição longa */
 }
 
 .tabela-usuarios tr:nth-child(even) {
@@ -682,42 +681,49 @@ body.sobre-nos-body {
     transition: 0.3s;
 }
 
+/* Imagens dentro da tabela */
+.tabela-usuarios img {
+    max-width: 80px;
+    max-height: 80px;
+    border-radius: 6px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Coluna de ações */
+.tabela-usuarios td.acoes {
+    white-space: nowrap; /* impede quebra de linha */
+    text-align: center;
+}
+
 /* Botões de ação */
 .btn-add, .btn-edit, .btn-delete {
-    display: inline-block;    /* garante que fiquem lado a lado */
-    margin: 0 5px;            /* espaçamento lateral */
+    display: inline-block;
+    margin: 2px 4px;
     padding: 6px 12px;
     border-radius: 5px;
     text-decoration: none;
     font-weight: bold;
     font-size: 14px;
     text-align: center;
-    white-space: nowrap;    /* evita quebrar em 2 linhas */
+    white-space: nowrap;
 }
 
 .btn-add {
     background-color: #4CAF50;
     color: #fff;
 }
-
-.btn-add:hover {
-    background-color: #45a049;
-}
+.btn-add:hover { background-color: #45a049; }
 
 .btn-edit {
     background-color: #00a2ff;
     color: #fff;
 }
-
-.btn-edit:hover {
-    background-color: #008bd6;
-}
+.btn-edit:hover { background-color: #008bd6; }
 
 .btn-delete {
     background-color: #e63946;
     color: #fff;
 }
-
-.btn-delete:hover {
-    background-color: #c82333;
-}
+.btn-delete:hover { background-color: #c82333; }

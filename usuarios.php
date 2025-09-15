@@ -16,7 +16,15 @@ $usuarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <link rel="icon" href="Brace Cup new logo transparente.png" type="image/png">
 </head>
 <body>
-<?php include 'header.php'; ?>
+    
+<?php 
+    include 'header.php'; 
+    if ( $_SESSION['admin'] == false )
+    {
+        header("Location: index.php");
+    }
+?>
+
 
 <div class="container">
     

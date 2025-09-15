@@ -21,16 +21,17 @@
                     echo "<a href='index.php'>Início</a>
                         <a href='sobreNos.php'>Sobre nós</a>
                         <a href='ajuda.php'>Ajuda</a>
-                        <a href='logout.php'>Logout</a>";
+                        <a href='logout.php'>Logout</a>
+                        <a href='carrinho.php' class='cart-icon'>
+                        <img src='carrinho.png' alt='Carrinho' height='30px' width='auto'></a>";
 
                 } else {
                     echo "<a href='login.php'>Login</a>";
+                    echo "<a href='cadastro.php'>Cadastrar-se</a>";
                 }
             ?>
             </div>
-            <a href="carrinho.php" class="cart-icon">
-                <img src="carrinho.png" alt="Carrinho" height="30px" width="auto">
-            </a>
+            
             <?php 
                 if ( isset($_SESSION['statusConectado'] ) and 
                 ( $_SESSION['statusConectado'] == true ))
