@@ -4,7 +4,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carrinho</title>
     <link rel="stylesheet" href="style.css"> 
-    <link rel="icon" href="carrinho.png" type="image/png">
+    <link rel="icon" href="imagens/icones/carrinho.png" type="image/png">
     </head>
     <body>
 

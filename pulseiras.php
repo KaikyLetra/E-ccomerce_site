@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pulseiras</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="Pulseiras icone.png" type="image/png">
+    <link rel="icon" href="imagens/icones/Pulseiras icone.png" type="image/png">
 </head>
 <body>
         <?php include 'header.php'; ?>
@@ -21,19 +21,19 @@
         <div class="product-item">
             <h2>INFORMÁTICA</h2>
             <div class="product-image">
-                <img src="Pulseira provisorio.jpg" alt="Pulseira de Informática">
+                <img src="imagens/pulseiras/Pulseira provisorio.jpg" alt="Pulseira de Informática">
             </div>
         </div>
         <div class="product-item">
             <h2>ELETRÔNICA</h2>
             <div class="product-image">
-                <img src="Pulseira provisorio.jpg" alt="Pulseira de Eletrônica">
+                <img src="imagens/pulseiras/Pulseira provisorio.jpg" alt="Pulseira de Eletrônica">
             </div>
         </div>
         <div class="product-item">
             <h2>MECÂNICA</h2>
             <div class="product-image">
-                <img src="Pulseira provisorio.jpg" alt="Pulseira de Mecânica">
+                <img src="imagens/pulseiras/Pulseira provisorio.jpg" alt="Pulseira de Mecânica">
             </div>
         </div>
     </section>

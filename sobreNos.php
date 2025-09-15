@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sobre nós</title>
     <link rel="stylesheet" href="style.css"> 
-    <link rel="icon" href="Brace Cup new logo transparente.png" type="image/png">
+    <link rel="icon" href="imagens/icones/Instagram Logo.png" type="image/png">
 </head>
 <body class="sobre-nos-body"> <?php include 'header.php'; ?>
     
     <div class="container sobre-nos-container"> <aside class="left-aside sobre-nos-aside"> <h2>Redes Sociais</h2>
             <div class="social-box">
-                <img src="Instagram logo.png" alt="Instagram Logo" class="instagram-logo"> <p>@brace_cup</p>
+                <img src="imagens/icones/Instagram logo.png" alt="Instagram Logo" class="instagram-logo"> <p>@brace_cup</p>
             </div>
         </aside>
 
@@ -23,24 +23,24 @@
             <section class="carousel-section">
                 <div class="carousel-container">
                     <div class="carousel-slide active">
-                        <img src="Arthur.jpg" alt="Arthur"> <h4>Arthur Augusto</h4>
+                        <img src="imagens/integrantes/Arthur.jpg" alt="Arthur"> <h4>Arthur Augusto</h4>
                         <p>O Arthur é responsável pelo gerenciamento de banco de dados e pela criação do carrinho.</p>
                     </div>
 
                     <div class="carousel-slide">
-                        <img src="Kaiky.jpg" alt="Kaiky Letra">
+                        <img src="imagens/integrantes/Kaiky.jpg" alt="Kaiky Letra">
                         <h4>Kaiky Letra</h4>
                         <p>Líder do grupo e desenvolvedor da estrutura e lógica e conteúdo do site. Administrador do Banco de Dados.</p>
                     </div>
 
                     <div class="carousel-slide">
-                        <img src="Jose.jpg" alt="José Ricardo">
+                        <img src="imagens/integrantes/Jose.jpg" alt="José Ricardo">
                         <h4>José Ricardo</h4>
                         <p>O José é um dos responsáveis pela criação das páginas de usuário e pela estilização do site.</p>
                     </div>
 
                     <div class="carousel-slide">
-                        <img src="Joao.png" alt="João Guilherme">
+                        <img src="imagens/integrantes/Joao.png" alt="João Guilherme">
                         <h4>João Guilherme</h4>
                         <p>O João foi responsável pela estilização dos botões do site e pela criação da tela de Login.</p>
                     </div>

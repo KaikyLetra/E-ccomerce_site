@@ -4,9 +4,9 @@
     $conn = conecta();
     $varSQL =
 
-    "INSERT INTO produto (nome,descricao,variante,cor,valor_unitario,excluido,data_exclusao)
+    "INSERT INTO produto (nome,descricao,variante,cor,valor_unitario)
 
-    VALUES (:nome,:descricao,:variante,:cor,:valor_unitario,:excluido,:data_exclusao)";
+    VALUES (:nome,:descricao,:variante,:cor,:valor_unitario)";
 
     $select = $conn->prepare($varSQL);
     $select->bindParam(':nome', $_POST['nome']);
@@ -14,8 +14,6 @@
     $select->bindParam(':variante', $_POST['variante']);
     $select->bindParam(':cor', $_POST['cor']);
     $select->bindParam(':valor_unitario', $_POST['valor_unitario']);
-    $select->bindParam(':excluido', $_POST['excluido']);
-    $select->bindParam(':data_exclusao', $_POST['data_exclusao']);
 
     if ( $select->execute() > 0 ) {
     echo "<br><br>Incluido com sucesso.";
@@ -24,7 +22,7 @@
         $id = $conn->lastInsertId();
         $nomeSanitizado = preg_replace('/[^A-Za-z0-9]/', '', $_POST['nome']); // remove espaços/acentos
         $varExtensaoPadrao = 'jpg';
-        $imagem = "imagens/" . $nomeSanitizado . $id . "." . $varExtensaoPadrao;
+        $imagem = "imagens/produtos/" . $nomeSanitizado . $id . "." . $varExtensaoPadrao;
         $varArquivoRecebido = $_FILES['imagem']['tmp_name'];
         
         if (move_uploaded_file($varArquivoRecebido, $imagem))

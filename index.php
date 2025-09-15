@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Página Inicial - Brace&Cup</title>
     <link rel="stylesheet" href="style.css"> 
-    <link rel="icon" href="Brace Cup new logo transparente.png" type="image/png">
+    <link rel="icon" href="imagens/icones/Brace Cup new logo transparente.png" type="image/png">
 </head>
 <body>
 
@@ -21,14 +21,14 @@
             <div class="product-item">
                 <h2>Canecas</h2>
                 <a href="canecas.php" class="product-image">
-                    <img src="canecas.jpeg" alt="Imagem de Canecas">
+                    <img src="imagens/canecas/canecas.jpeg" alt="Imagem de Canecas">
                 </a>
             </div>
 
             <div class="product-item">
                 <h2>Pulseiras</h2>
                 <a href="pulseiras.php" class="product-image">
-                    <img src="pulseiras.jpg" alt="Imagem de Pulseiras">
+                    <img src="imagens/pulseiras/pulseiras.jpg" alt="Imagem de Pulseiras">
                 </a>
             </div>
         </section>

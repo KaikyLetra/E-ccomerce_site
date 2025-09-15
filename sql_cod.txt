@@ -1,0 +1,28 @@
+--DB name: LOJA
+
+--codigo SQL:
+
+-- Tabela de usuários
+CREATE TABLE usuario(
+	id_usuario serial PRIMARY KEY,
+	nome varchar(80) NOT NULL,
+	email varchar(100) NOT NULL UNIQUE,
+	senha character varying (255) NOT NULL,
+	telefone character varying (20),
+	admin boolean DEFAULT false,
+	excluido boolean DEFAULT false,
+	data_exclusao timestamp DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabela de produtos
+CREATE TABLE produto(
+	id_produto serial PRIMARY KEY,
+	nome varchar(50),
+	descricao varchar(255),
+	variante varchar(50),
+	cor varchar(50),
+	valor_unitario numeric(12,2),
+	excluido boolean DEFAULT false,
+	data_exclusao timestamp DEFAULT CURRENT_TIMESTAMP,
+	imagem character varying (255)
+);

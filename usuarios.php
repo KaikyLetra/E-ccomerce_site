@@ -13,7 +13,7 @@ $usuarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Usuários</title>
     <link rel="stylesheet" href="style.css"> 
-    <link rel="icon" href="Brace Cup new logo transparente.png" type="image/png">
+    <link rel="icon" href="imagens/icones/Brace Cup new logo transparente.png" type="image/png">
 </head>
 <body>
     
@@ -44,7 +44,10 @@ $usuarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <th>ID</th>
                     <th>Nome</th>
                     <th>Email</th>
+                    <th>Telefone</th>
                     <th>Admin</th>
+                    <th>Excluido</th>
+                    <th>Data de exclusão</th>
                     <th>Ações</th>
                 </tr>
             </thead>
@@ -54,7 +57,10 @@ $usuarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <td><?= htmlspecialchars($user['id_usuario']) ?></td>
                         <td><?= htmlspecialchars($user['nome']) ?></td>
                         <td><?= htmlspecialchars($user['email']) ?></td>
+                        <td><?= htmlspecialchars($user['telefone']) ?></td>
                         <td><?= htmlspecialchars($user['admin']) ?></td>
+                        <td><?= htmlspecialchars($user['excluido']) ?></td>
+                        <td><?= htmlspecialchars($user['data_exclusao']) ?></td>
                         <td class="acoes">
                             <a href="alterarUsuario.php?id=<?= $user['id_usuario'] ?>" class="btn-edit">Editar</a>
                             <a href="deleteUsuario.php?id=<?= $user['id_usuario'] ?>" class="btn-delete" onclick="return confirm('Tem certeza?')">Excluir</a>

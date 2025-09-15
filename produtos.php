@@ -13,7 +13,7 @@ $produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Produtos</title>
     <link rel="stylesheet" href="style.css"> 
-    <link rel="icon" href="Brace Cup new logo transparente.png" type="image/png">
+    <link rel="icon" href="imagens/icones/Brace Cup new logo transparente.png" type="image/png">
 </head>
 <body>
     
@@ -48,12 +48,16 @@ $produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <th>EXCLUIDO</th>
                     <th>DATA DE EXCLUSAO</th>
                     <th>IMAGEM</th>
+                    <th>AÇÕES</th>
                 </tr>
             </thead>
             <tbody>
                 <?php foreach($produtos as $produto): ?>
                     <tr>
-                        <td hidden><?= $varFoto = "imagens/".$produto['nome'].$produto['id_produto'].".jpg";?></td>
+                        <td hidden><?= $nomeSanitizado = preg_replace('/[^A-Za-z0-9]/', '', $produto['nome']); // remove espaços/acentos
+                                        $varExtensaoPadrao = 'jpg';
+                                        $id = $produto['id_produto'];
+                                        $imagem = "imagens/produtos/".$nomeSanitizado.$id.".".$varExtensaoPadrao;;?></td>
                         <td><?= htmlspecialchars($produto['id_produto']) ?></td>
                         <td><?= htmlspecialchars($produto['nome']) ?></td>
                         <td><?= htmlspecialchars($produto['descricao']) ?></td>
@@ -62,7 +66,7 @@ $produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <td><?= htmlspecialchars($produto['valor_unitario']) ?></td>
                         <td><?= htmlspecialchars($produto['excluido']) ?></td>
                         <td><?= htmlspecialchars($produto['data_exclusao']) ?></td>
-                        <td><img src='<?= $varFoto?>' width=80></td>
+                        <td><img src='<?= $imagem?>' width=80></td>
                         <td class="acoes">
                             <a href="alterarProduto.php?id=<?= $produto['id_produto'] ?>" class="btn-edit">Editar</a>
                             <a href="deleteProduto.php?id=<?= $produto['id_produto'] ?>" class="btn-delete" onclick="return confirm('Tem certeza?')">Excluir</a>

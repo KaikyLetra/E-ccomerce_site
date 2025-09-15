@@ -22,7 +22,7 @@
     $nomeSanitizado = preg_replace('/[^A-Za-z0-9]/', '', $_POST['nome']); // remove espaços/acentos
     $varExtensaoPadrao = 'jpg';
     $id = $_POST['id_produto'];
-    $imagem = "imagens/".$nomeSanitizado.$id.".".$varExtensaoPadrao;
+    $imagem = "imagens/produtos/".$nomeSanitizado.$id.".".$varExtensaoPadrao;
     $update->bindParam(':imagem', $imagem);
 
     if ( $update->execute() > 0 ) {

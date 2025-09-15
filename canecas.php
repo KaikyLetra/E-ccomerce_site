@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Canecas</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="Caneca icone.png" type="image/png">
+    <link rel="icon" href="imagens/icones/Caneca icone.png" type="image/png">
 </head>
 <body>
         <?php include 'header.php'; ?>
@@ -21,19 +21,19 @@
         <div class="product-item">
             <h2>INFORMÁTICA</h2>
             <div class="product-image">
-                <img src="Caneca informatica.jpg" alt="Pulseira de Informática">
+                <img src="imagens/canecas/Caneca informatica.jpg" alt="Caneca de Informática">
             </div>
         </div>
         <div class="product-item">
             <h2>ELETRÔNICA</h2>
             <div class="product-image">
-                <img src="Caneca eletronica.jpg" alt="Pulseira de Eletrônica">
+                <img src="imagens/canecas/Caneca eletronica.jpg" alt="Caneca de Eletrônica">
             </div>
         </div>
         <div class="product-item">
             <h2>MECÂNICA</h2>
             <div class="product-image">
-                <img src="Caneca Mecanica.jpg" alt="Pulseira de Mecânica">
+                <img src="imagens/canecas/Caneca Mecanica.jpg" alt="Caneca de Mecânica">
             </div>
         </div>
     </section>

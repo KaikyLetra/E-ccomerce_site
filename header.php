@@ -1,6 +1,6 @@
 <header>
         <div class="logo-section">
-            <img src="Brace Cup new logo transparente.png" alt="Logo Brace & Cup" class="logo">
+            <img src="imagens/styles/Brace Cup new logo transparente.png" alt="Logo Brace & Cup" class="logo">
         </div>
         <nav>
             <div class="nav-buttons">
@@ -21,11 +21,12 @@
                     echo "<a href='index.php'>Início</a>
                         <a href='sobreNos.php'>Sobre nós</a>
                         <a href='ajuda.php'>Ajuda</a>
-                        <a href='logout.php'>Logout</a>
                         <a href='carrinho.php' class='cart-icon'>
-                        <img src='carrinho.png' alt='Carrinho' height='30px' width='auto'></a>";
+                        <img src='imagens/styles/carrinho.png' alt='Carrinho' height='30px' width='auto'></a>
+                        <a href='logout.php'>Logout</a>";
 
                 } else {
+                    echo "<a href='index.php'>Início</a>";
                     echo "<a href='login.php'>Login</a>";
                     echo "<a href='cadastro.php'>Cadastrar-se</a>";
                 }
@@ -37,10 +38,10 @@
                 ( $_SESSION['statusConectado'] == true ))
                 {
                     echo "<a href='logout.php' class='btn-logout' onclick='return confirm('Deseja se deslogar?')'>
-                    <img src='perfil desconectado.jpg' alt='Perfil' height='30px' width='auto'></a>";
+                    <img src='imagens/styles/perfil desconectado.jpg' alt='Perfil' height='30px' width='auto'></a>";
                 } else {
                     echo "<a href='login.php' class='profile-icon'>
-                <img src='perfil desconectado.jpg' alt='Perfil' height='30px' width='auto'>";
+                <img src='imagens/styles/perfil desconectado.jpg' alt='Perfil' height='30px' width='auto'>";
                 }
             ?>
             </a>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro</title>
     <link rel="stylesheet" href="style.css"> 
-    <link rel="icon" href="Brace Cup new logo transparente.png" type="image/png">
+    <link rel="icon" href="imagens/icones/Brace Cup new logo transparente.png" type="image/png">
 </head>
 <body>
 
@@ -18,6 +18,7 @@
             <form method="POST" action="insertUsuarios.php">
                 <input type="text" name="nome" placeholder="nome" required>
                 <input type="email" name="email" placeholder="email" required>
+                <input type="tel" name="telefone" placeholder="Telefone" required>
                 <input type="password" name="senha" id="senha" placeholder="senha" required>
                 <input type="password" name="confirmar_senha" id="confirmar_senha" placeholder="confirmar a senha" required>
                 <button type="submit" class="btn">Confirmar Cadastro</button>
