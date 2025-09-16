@@ -9,7 +9,7 @@
                 if ( isset($_SESSION['statusConectado'] ) and 
                 ( $_SESSION['statusConectado'] == true )) {
                     
-                    echo "<br>Ola, ".$_SESSION['login']."<br>";
+                    //echo "<br>Ola, ".$_SESSION['login']."<br>";
 
                     // opcoes restritas
                     if ( $_SESSION['admin'] == true ) { 
@@ -23,7 +23,7 @@
                         <a href='ajuda.php'>Ajuda</a>
                         <a href='carrinho.php' class='cart-icon'>
                         <img src='imagens/styles/carrinho.png' alt='Carrinho' height='30px' width='auto'></a>
-                        <a href='logout.php'>Logout</a>";
+                        <a href='logout.php'>Sair</a>";
 
                 } else {
                     echo "<a href='index.php'>Início</a>";
@@ -32,18 +32,6 @@
                 }
             ?>
             </div>
-            
-            <?php 
-                if ( isset($_SESSION['statusConectado'] ) and 
-                ( $_SESSION['statusConectado'] == true ))
-                {
-                    echo "<a href='logout.php' class='btn-logout' onclick='return confirm('Deseja se deslogar?')'>
-                    <img src='imagens/styles/perfil desconectado.jpg' alt='Perfil' height='30px' width='auto'></a>";
-                } else {
-                    echo "<a href='login.php' class='profile-icon'>
-                <img src='imagens/styles/perfil desconectado.jpg' alt='Perfil' height='30px' width='auto'>";
-                }
-            ?>
             </a>
         </nav>
     </header>

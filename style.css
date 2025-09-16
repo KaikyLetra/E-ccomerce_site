@@ -13,6 +13,19 @@ body {
     align-items: center;
 }
 
+footer {
+    background-color: #8f6e5a;
+    text-align: center;
+    color: #f0f0f0;
+    padding: 20px 0;
+
+    position: relative;
+    width: 100vw; /* 100% da largura da tela (Viewport Width) */
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+
 .container {
     width: 100%;
     max-width: 1200px;
@@ -727,3 +740,430 @@ body.sobre-nos-body {
     color: #fff;
 }
 .btn-delete:hover { background-color: #c82333; }
+
+.icon-proibido {
+    max-width: 200px;   
+    width: 40%;         
+    height: auto;       
+    margin: 30px 0;     /* espaçamento em cima e embaixo */
+}
+
+/* Container do carrinho */
+.cart-container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 40px;
+    background-color: #8f6e5a; /* marrom médio */
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+}
+
+/* Título Carrinho */
+.cart-title {
+    font-size: 32px;
+    font-weight: bold;
+    color: #000; /* preto */
+    margin-bottom: 30px;
+}
+
+/* Lista de itens */
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.cart-item:hover {
+    transform: translateY(-3px);
+}
+
+/* Imagem */
+.cart-img-box {
+    background: #fff;
+    border-radius: 15px;
+    padding: 15px;
+    flex: 0 0 120px;
+}
+
+.cart-img {
+    width: 200px;
+    height: auto;
+}
+
+/* Informações */
+.cart-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+}
+
+.cart-info h2 {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+}
+
+.cart-info p {
+    margin: 4px 0;
+    font-size: 15px;
+    color: #666;
+}
+
+/* Botão remover */
+.cart-remove {
+    flex: 0 0 auto;
+}
+
+.btn-remove {
+    padding: 8px 14px;
+    border: none;
+    background: #ff4d4d;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-remove:hover {
+    background: #d93636;
+}
+
+/* Resumo */
+.cart-summary {
+    margin-top: 30px;
+    text-align: right;
+}
+
+.cart-summary h2 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #222;
+}
+
+.cart-summary span {
+    color: #28a745;
+    font-weight: bold;
+}
+
+/* Botão finalizar */
+.btn-finalizar {
+    display: inline-block;
+    margin: 20px auto;
+    padding: 12px 30px;
+    background: #fff;
+    color: #000;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-finalizar:hover {
+    background: #f2f2f2;
+}
+
+/* Link Voltar */
+.cart-back {
+    display: block;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #000;
+    text-decoration: underline;
+}
+
+.privacy {
+    background: #fff;
+    color: #000;
+    padding: 6px 20px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Carrinho vazio */
+.empty-cart {
+    text-align: center;
+    font-size: 18px;
+    color: #555;
+    margin: 50px 0;
+}
+
+.cart-info p:last-child {
+    font-size: 16px;
+    font-weight: bold;
+    color: #000;
+}
+
+.cart-info-box {
+    background: #fff;
+    color: #000;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 16px;
+    min-width: 200px;
+    text-align: center;
+}
+
+/* --- RESPONSIVIDADE ESPECÍFICA PARA CANECAS E PULSEIRAS --- */
+@media (max-width: 768px) {
+
+    /* 1. Empilha o header verticalmente e centraliza tudo */
+    header {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        gap: 15px;
+        flex-wrap: nowrap;
+    }
+
+    /* 2. Ajusta a logo e a navegação para o layout vertical */
+    .logo-section, nav {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 0;
+    }
+
+    /* 3. Ajusta o tamanho da logo para telas pequenas */
+    .logo-section .logo {
+        height: 100px;
+        margin: 0 auto;
+    }
+
+    /* 4. AÇÃO PRINCIPAL: Reduz os botões para ~30% do tamanho original */
+    .nav-buttons a {
+        /* Tamanho Desktop: padding: 10px 20px; font-size: 1em; */
+        /* Tamanho Mobile (30%): */
+        padding: 3px 6px;
+        font-size: 0.7em;
+        border-radius: 12px;
+    }
+
+    /* 5. Garante que os botões fiquem centralizados e próximos */
+    .nav-buttons {
+        display: flex;
+        flex-wrap: wrap; /* Permite que os botões quebrem a linha se necessário */
+        justify-content: center;
+        gap: 5px; /* Espaçamento entre os botões pequenos */
+    }
+
+
+    /* 6. Esconde a mensagem "Olá" e quebras de linha para um visual limpo */
+    .nav-buttons br {
+        display: none;
+    }
+
+    /* 7. Ajusta o ícone de perfil/logout */
+    .nav > .btn-logout, .nav > .profile-icon {
+        margin-top: 10px;
+    }
+
+    /* Esconde a mensagem "Olá" e quebras de linha para economizar espaço */
+    .nav-buttons br {
+        display: none;
+    }
+
+    /* Mantém as outras regras responsivas que você já tem */
+    .product-selection {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+    
+    /* Ajusta o título e centraliza */
+    .main-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .main-header h1 {
+        font-size: 1.6em;
+        max-width: 100%;
+    }
+
+    .main-title-box {
+        font-size: 1.6em;
+        padding: 10px 25px;
+        transform: none; /* Remove rotação para caber melhor em telas pequenas */
+    }
+
+    /* Ajuste da grade de produtos */
+    .products-grid {
+        flex-direction: column;
+        gap: 40px;
+        align-items: center;
+    }
+
+    .product-item {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .product-item h2 {
+        font-size: 1.1em;
+        margin-bottom: 15px;
+    }
+
+    /* Quadrado da imagem */
+    .product-image {
+        width: 200px;
+        height: 200px;
+        margin: 0 auto 10px auto;
+    }
+
+    /* Botões de navegação laterais */
+    .product-item .prev-btn,
+    .product-item .next-btn {
+        position: relative;
+        display: inline-block;
+        margin: 10px;
+        padding: 8px 14px;
+        font-size: 1.2em;
+        border-radius: 8px;
+    }
+
+    /* Centraliza os botões abaixo da imagem */
+    .product-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* --- Responsividade para a Página do Carrinho --- */
+    .cart-container {
+        width: 100%;
+        padding: 20px;
+        margin: 20px 0;
+        box-sizing: border-box; /* Garante que padding não estoure a largura */
+    }
+
+    .cart-title {
+        font-size: 26px; /* Reduz o tamanho do título */
+        margin-bottom: 25px;
+    }
+
+    .cart-item {
+        flex-direction: column; /* Empilha os itens verticalmente: imagem em cima, info embaixo */
+        align-items: center;    /* Centraliza os itens empilhados */
+        gap: 15px;              /* Reduz o espaço entre a imagem e as informações */
+    }
+
+    .cart-img-box {
+        flex-basis: auto; /* Remove a largura fixa da caixa da imagem */
+        padding: 10px;
+    }
+
+    .cart-img {
+        width: 150px; /* Reduz o tamanho da imagem do produto */
+    }
+
+    .cart-info {
+        width: 100%; /* Faz a seção de informações ocupar toda a largura */
+    }
+
+    .cart-info-box {
+        min-width: unset; /* Remove a largura mínima que causa problemas no mobile */
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 15px;
+    }
+
+    .btn-finalizar {
+        padding: 10px 25px;
+        font-size: 15px;
+    }
+
+    /* --- RESPONSIVIDADE DEFINITIVA PARA TABELAS (LAYOUT DE CARDS) --- */
+
+/* Aplica o estilo a qualquer tabela com a classe .tabela-responsiva */
+/* --- RESPONSIVIDADE DEFINITIVA PARA TABELAS (LAYOUT DE CARDS COM FONTE REDUZIDA) --- */
+
+/* Aplica o estilo a qualquer tabela com a classe .tabela-responsiva */
+    .tabela-responsiva {
+        border: none;
+        box-shadow: none;
+        background-color: transparent;
+    }
+
+    .tabela-responsiva thead {
+        display: none;
+    }
+
+    .tabela-responsiva, .tabela-responsiva tbody, .tabela-responsiva tr, .tabela-responsiva td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabela-responsiva tr {
+        margin-bottom: 20px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        padding: 15px;
+        box-sizing: border-box;
+        border-left: 5px solid #8f6e5a;
+    }
+
+    /* Estilo das células (TD) dentro do card */
+    .tabela-responsiva td {
+        padding: 8px 8px 8px 45%; /* Padding ajustado para a fonte menor */
+        position: relative;
+        border-bottom: 1px solid #f0f0f0;
+        text-align: left;
+        min-height: 18px;
+        font-size: 0.9em; /* NOVO: Reduz o tamanho da fonte do dado (valor) */
+    }
+
+    .tabela-responsiva td:last-child {
+        border-bottom: none;
+    }
+
+    /* Cria as etiquetas (labels) */
+    .tabela-responsiva td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        width: 40%;
+        padding-right: 10px;
+        font-weight: bold;
+        text-align: left;
+        white-space: nowrap;
+        color: #402E2A;
+        font-size: 0.85em; /* NOVO: Reduz o tamanho da fonte da etiqueta (ex: "Nome") */
+    }
+
+    /* Ajusta a célula de ações */
+    .tabela-responsiva td.acoes {
+        text-align: left;
+    }
+
+    /* Reduz o tamanho dos botões de ação dentro do card */
+    .tabela-responsiva td.acoes .btn-edit,
+    .tabela-responsiva td.acoes .btn-delete {
+        padding: 4px 8px;
+        font-size: 0.8em;
+    }
+}
+
+ 

@@ -21,7 +21,7 @@ $usuarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
     include 'header.php'; 
     if ( $_SESSION['admin'] == false )
     {
-        header("Location: index.php");
+        header("Location: naoAutorizado.php");
     }
 ?>
 
@@ -38,7 +38,7 @@ $usuarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <br>
         <a href="insertAdmin.php" class="btn-add">Adicionar Adiministrador</a>
 
-        <table class="tabela-usuarios">
+        <table class="tabela-usuarios tabela-responsiva">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -46,22 +46,22 @@ $usuarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <th>Email</th>
                     <th>Telefone</th>
                     <th>Admin</th>
-                    <th>Excluido</th>
-                    <th>Data de exclusão</th>
+                    <th>Excluído</th>
+                    <th>Data Exclusão</th>
                     <th>Ações</th>
                 </tr>
             </thead>
             <tbody>
-                <?php foreach($usuarios as $user): ?>
+                <?php foreach ($usuarios as $user): ?>
                     <tr>
-                        <td><?= htmlspecialchars($user['id_usuario']) ?></td>
-                        <td><?= htmlspecialchars($user['nome']) ?></td>
-                        <td><?= htmlspecialchars($user['email']) ?></td>
-                        <td><?= htmlspecialchars($user['telefone']) ?></td>
-                        <td><?= htmlspecialchars($user['admin']) ?></td>
-                        <td><?= htmlspecialchars($user['excluido']) ?></td>
-                        <td><?= htmlspecialchars($user['data_exclusao']) ?></td>
-                        <td class="acoes">
+                        <td data-label="ID"><?= $user['id_usuario'] ?></td>
+                        <td data-label="Nome"><?= htmlspecialchars($user['nome']) ?></td>
+                        <td data-label="Email"><?= htmlspecialchars($user['email']) ?></td>
+                        <td data-label="Telefone"><?= htmlspecialchars($user['telefone']) ?></td>
+                        <td data-label="Admin"><?= htmlspecialchars($user['admin']) ?></td>
+                        <td data-label="Excluído"><?= htmlspecialchars($user['excluido']) ?></td>
+                        <td data-label="Data Exclusão"><?= htmlspecialchars($user['data_exclusao']) ?></td>
+                        <td class="acoes" data-label="Ações">
                             <a href="alterarUsuario.php?id=<?= $user['id_usuario'] ?>" class="btn-edit">Editar</a>
                             <a href="deleteUsuario.php?id=<?= $user['id_usuario'] ?>" class="btn-delete" onclick="return confirm('Tem certeza?')">Excluir</a>
                         </td>

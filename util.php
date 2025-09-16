@@ -9,7 +9,7 @@
             $varConn = new PDO($params);
             return $varConn;
         } catch (PDOException $e){
-            echo "nao conectado";
+            header("Location: erroConexao.php");
             exit;
         }
     }

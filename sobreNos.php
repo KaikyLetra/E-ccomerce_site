@@ -23,26 +23,34 @@
             <section class="carousel-section">
                 <div class="carousel-container">
                     <div class="carousel-slide active">
-                        <img src="imagens/integrantes/Arthur.jpg" alt="Arthur"> <h4>Arthur Augusto</h4>
-                        <p>O Arthur é responsável pelo gerenciamento de banco de dados e pela criação do carrinho.</p>
+                        <img src="imagens/integrantes/Kaiky.jpg" alt="Kaiky Letra">
+                        <h4>Kaiky Letra</h4>
+                        <p>Líder do grupo e desenvolvedor da estrutura e lógica e conteúdo do site.
+                            Criou o HTML, CSS e Javascript do site. 
+                            Administrador do Banco de Dados.</p>
                     </div>
 
                     <div class="carousel-slide">
-                        <img src="imagens/integrantes/Kaiky.jpg" alt="Kaiky Letra">
-                        <h4>Kaiky Letra</h4>
-                        <p>Líder do grupo e desenvolvedor da estrutura e lógica e conteúdo do site. Administrador do Banco de Dados.</p>
+                        <img src="imagens/integrantes/Arthur.jpg" alt="Arthur"> <h4>Arthur Augusto</h4>
+                        <p>Responsável pelo gerenciamento de banco de dados e pelo visual artístico do site.
+                            Responsável pelo gerenciamento local de dados do site.
+                        </p>
                     </div>
 
                     <div class="carousel-slide">
                         <img src="imagens/integrantes/Jose.jpg" alt="José Ricardo">
                         <h4>José Ricardo</h4>
-                        <p>O José é um dos responsáveis pela criação das páginas de usuário e pela estilização do site.</p>
+                        <p>Responsável pela criação da rede social do site. Criou as estampas e personagens
+                            das canecas e design das pulseiras. Responsável pela busca de parcerias pra empresa.
+                        </p>
                     </div>
 
                     <div class="carousel-slide">
-                        <img src="imagens/integrantes/Joao.png" alt="João Guilherme">
+                        <img src="imagens/integrantes/Joao.jpg" alt="João Guilherme">
                         <h4>João Guilherme</h4>
-                        <p>O João foi responsável pela estilização dos botões do site e pela criação da tela de Login.</p>
+                        <p>Responsável pelos desigins de logotipo e base de materiais dos produtos. 
+                            Ajudou no início da criação dos modelos de canecas.
+                        </p>
                     </div>
 
                     <button class="carousel-btn prev" aria-label="Anterior">&#10094;</button>

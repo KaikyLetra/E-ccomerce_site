@@ -11,6 +11,13 @@
 
     <?php include 'header.php'; ?>
     
+    <?php 
+        if ( $_SESSION['admin'] == false )
+        {
+            header("Location: naoAutorizado.php");
+        }
+    ?>
+
     <main class="main-content">
         <section class="cadastro-section">
             <h1 class="cadastro-title">Adicionar novo Administrador</h1>

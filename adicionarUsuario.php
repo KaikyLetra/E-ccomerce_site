@@ -8,8 +8,13 @@
     <link rel="icon" href="imagens/icones/Brace Cup new logo transparente.png" type="image/png">
 </head>
 <body>
-
-    <?php include 'header.php'; ?>
+    <?php 
+        include 'header.php'; 
+        if ( $_SESSION['admin'] == false )
+        {
+            header("Location: naoAutorizado.php");
+        }
+    ?>
     
     <main class="main-content">
         <section class="cadastro-section">

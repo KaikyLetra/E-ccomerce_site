@@ -13,7 +13,7 @@
     include 'header.php'; 
     if ( $_SESSION['admin'] == false )
     {
-        header("Location: index.php");
+        header("Location: naoAutorizado.php");
     }
 ?>
     

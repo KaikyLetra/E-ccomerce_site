@@ -17,13 +17,13 @@ $produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 </head>
 <body>
     
-<?php 
-    include 'header.php'; 
-    if ( $_SESSION['admin'] == false )
-    {
-        header("Location: index.php");
-    }
-?>
+    <?php 
+        include 'header.php'; 
+        if ( $_SESSION['admin'] == false )
+        {
+            header("Location: naoAutorizado.php");
+        }
+    ?>
 
 
 <div class="container">
@@ -36,7 +36,7 @@ $produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <h2>Lista de Produtos</h2>
         <a href="adicionarProduto.php" class="btn-add">Adicionar Produto</a>
 
-        <table class="tabela-usuarios">
+        <table class="tabela-usuarios tabela-responsiva">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -80,9 +80,9 @@ $produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <aside class="right-aside">
         <h2>Sobre o Adiministrador</h2>
-        <p>Aqui você gerencia todos os usuários cadastrados.</p>
-        <p>Você pode adicionar novos usuários, alterar dados de usuários e apagar dados de registros de usuários.</p>
-        <p>Como Adiministrador, você tem o poder de promover novos moderadores.</p>
+        <p>Aqui você gerencia todos os produtos registrados.</p>
+        <p>Você pode adicionar novos produtos, alterar produtos e apagar dados de registros de produtos.</p>
+        <p>Como Adiministrador, você tem o poder de desativar um produto de estoque.</p>
         <p>Utilize-se essa ferramenta com responsabilidade.</p>
     </aside>
 </div>

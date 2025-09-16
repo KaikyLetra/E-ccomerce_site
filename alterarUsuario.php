@@ -26,8 +26,13 @@
         $senha = $linha['senha'];
         $adm =  $linha['admin'];
     ?>
-
-    <?php include 'header.php'; ?>
+    <?php 
+        include 'header.php'; 
+        if ( $_SESSION['admin'] == false )
+        {
+            header("Location: naoAutorizado.php");
+        }
+    ?>
 
     <main class="main-content">
         <section class="cadastro-section">
