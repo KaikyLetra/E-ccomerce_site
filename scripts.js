@@ -4,42 +4,39 @@ document.addEventListener('DOMContentLoaded', () => {
     const nextButton = document.querySelector('.carousel-btn.next');
     let currentSlideIndex = 0;
 
-    // Função para mostrar a slide atual
+    // -------------------
+    // FUNÇÃO DO CARROSSEL
+    // -------------------
     function showSlide(index) {
-        // Remove a classe 'active' de todas as slides primeiro
         carouselSlides.forEach(slide => {
             slide.classList.remove('active');
-            slide.style.opacity = '0'; // Garante que a opacidade seja 0 antes de ativar
-            slide.style.zIndex = '1';  // Z-index baixo para slides inativas
+            slide.style.opacity = '0';
+            slide.style.zIndex = '1';
         });
 
-        // Adiciona a classe 'active' e define a opacidade para 1 para a slide atual
-        if (carouselSlides[index]) { // Verifica se a slide existe
+        if (carouselSlides[index]) {
             carouselSlides[index].classList.add('active');
             carouselSlides[index].style.opacity = '1';
-            carouselSlides[index].style.zIndex = '10'; // Z-index alto para slide ativa
+            carouselSlides[index].style.zIndex = '10';
         }
     }
 
-    // Função para a próxima slide
     function nextSlide() {
         currentSlideIndex++;
         if (currentSlideIndex >= carouselSlides.length) {
-            currentSlideIndex = 0; // Volta para a primeira slide se chegar ao final
+            currentSlideIndex = 0;
         }
         showSlide(currentSlideIndex);
     }
 
-    // Função para a slide anterior
     function prevSlide() {
         currentSlideIndex--;
         if (currentSlideIndex < 0) {
-            currentSlideIndex = carouselSlides.length - 1; // Vai para a última slide se estiver na primeira
+            currentSlideIndex = carouselSlides.length - 1;
         }
         showSlide(currentSlideIndex);
     }
 
-    // Adiciona event listeners aos botões
     if (nextButton) {
         nextButton.addEventListener('click', nextSlide);
     }
@@ -47,11 +44,21 @@ document.addEventListener('DOMContentLoaded', () => {
         prevButton.addEventListener('click', prevSlide);
     }
 
-    // Exibe a primeira slide ao carregar a página
     if (carouselSlides.length > 0) {
         showSlide(currentSlideIndex);
     }
 
-    // Opcional: Auto-play do carrossel (descomente para ativar)
-    // setInterval(nextSlide, 5000); // Troca de slide a cada 5 segundos
+    // -------------------
+    // FUNÇÃO DO POPUP
+    // -------------------
+    window.showPopup = function(message) {
+        const popupOverlay = document.getElementById("error-popup");
+        const popupMessage = document.getElementById("popup-message");
+        popupMessage.textContent = message;
+        popupOverlay.style.display = "flex";
+    }
+
+    window.closePopup = function() {
+        document.getElementById("error-popup").style.display = "none";
+    }
 });

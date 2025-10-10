@@ -1,58 +1,62 @@
 <?php
-    session_start();
-    if (isset($_SESSION['sessaoConectado'])) {
-        $sessaoConectado = $_SESSION['sessaoConectado'];
-        $login = $_SESSION['sessaoLogin'];
-        } else {
-    $sessaoConectado = false;
-    }
-    if ($sessaoConectado ) {
-    $idSessao = session_id();
-    echo "<a href='logout.php'>Sair</a>
-        <br>0la, $login (id sessao: <b>$idSessao<
-        <br>
-        <a href='produtos.php'>Produtos</a>
-        <a href='usuarios.php'>Usuarios</a>";
-    } else {
-    echo "<a href='login.php'>Login</a>";
-    }
-    echo "<hr>";
-?>
 
+    include "util.php";
+    $conn = conecta();
+    $senha = $_POST['senha'];
+    $senhaCripto = password_hash($senha,PASSWORD_DEFAULT);
+    try{
+        $varSQL =
 
-//lOGIN.PHP
-<?php
-    session_start();
-    // inicia 'sessaoConectado com FALSE
-    // inicia 'sessaoLogin' com vazio
-    $_SESSION['sessaoConectado'] = false;
-    $_SESSION['sessaologin'] = "";
-    // recupera o valor do cookie com o usuario
-    if (isset($_COOKIE['loginCookie'])) {
-    $loginCookie = $_COOKIE['loginCookie'];
-    } else {
-    }
-    $loginCookie = "";
-    echo "
-        <form name='formlogin' method='post' action=''>
-        <br>Login<input type='text' name='login
-        value='$loginCookie'>
-        <br>Senha<input type='password' name='senha
-        <br><input type='submit' value='Enviar'>
-        </form>";
-    if ($_POST) {
-        // login que veio do form
-        $login = $_POST['login'];
-        $senha = $_POST['senha'];
-        setcookie('loginCookie', $login, time()+86400);
-        if ($login == 'admin@email' and $senha=='123') {
-            $_SESSION['sessaoConectado'] = true;
-        $_SESSION['sessaologin'] = $login;
-        // header' salta sem esperar
-        header('Location: index.php');
-        } else {
-            echo "<b>Usuario ou senha nao encontrado</b>
-            <br><br><a ef='index.php'>Voltar</a>";
+        "INSERT INTO usuario (nome,email,telefone,senha)
+
+        VALUES (:nome,:email,:telefone,:senha)";
+
+        $select = $conn->prepare($varSQL);
+        $select->bindParam(':nome', $_POST['nome']);
+        $select->bindParam(':email', $_POST['email']);
+        $select->bindParam(':telefone', $_POST['telefone']);
+        $select->bindParam(':senha', $senhaCripto);
+
+        $select->execute();
+
+        if ( $_POST ) {
+            session_start();
+
+            $email = $_POST['email'];
+            $conn = conecta();
+
+            $select = $conn->prepare("select nome,senha,admin 
+                                    from usuario 
+                                    where email=:email");
+
+            $select->bindParam(":email",$email);
+
+            $senha   = $_POST['senha'];
+
+            $select->execute();
+            $linha = $select->fetch();
+            
+            if ( password_verify($senha,$linha['senha']) ) {
+                $_SESSION['statusConectado'] = true;
+                $_SESSION['admin'] = $linha['admin'];
+                $_SESSION['login'] = $linha['nome'];
+            } else {
+                $_SESSION['statusConectado'] = false;
+                $_SESSION['admin'] = false;
+                $_SESSION['login'] = "";
+            }
+            
+            header("location: index.php");                     
         }
+    }
+    catch (PDOException $e) {
+        session_start();
+        if ($e->getCode() == "23505") { // Postgres unique_violation
+            $_SESSION['erro'] = "Este e-mail já está cadastrado!";
+        } else {
+            $_SESSION['erro'] = "Erro inesperado. Tente novamente.";
+        }
+        header("Location: cadastro.php"); // volta pro formulário
+        exit;
     }
 ?>

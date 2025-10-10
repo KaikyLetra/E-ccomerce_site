@@ -26,3 +26,25 @@ CREATE TABLE produto(
 	data_exclusao timestamp DEFAULT CURRENT_TIMESTAMP,
 	imagem character varying (255)
 );
+
+CREATE TABLE compra(
+	id_compra serial PRIMARY KEY,
+	sessao varchar(100),
+	data timestamp DEFAULT CURRENT_TIMESTAMP,
+	acressimo_total numeric(12,2),
+	fk_produto int,
+	FOREIGN KEY (fk_produto) REFERENCES produto (id_produto)
+);
+
+CREATE TABLE compra_produto(
+	fk_produto int,
+	FOREIGN KEY (fk_produto) REFERENCES produto (id_produto),
+	fk_compra int,
+	FOREIGN KEY (fk_compra) REFERENCES compra (id_compra),
+	quantidade smallint,
+	valor_unitario numeric(12,2)
+);
+
+CREATE TYPE enum_sessao AS ENUM ('cancelado', 'reservado', 'entregue');
+
+ALTER TABLE compra ADD COLUMN status enum_sessao;

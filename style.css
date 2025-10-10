@@ -1166,4 +1166,276 @@ body.sobre-nos-body {
     }
 }
 
- 
+/* --- POPUP DE ERRO --- */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(64, 46, 42, 0.6); /* fundo escuro semi-transparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.popup-box {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    animation: popupAnim 0.4s ease;
+    position: relative;
+}
+
+.popup-box h2 {
+    margin-top: 0;
+    font-size: 1.8em;
+    color: #e63946;
+}
+
+.popup-box p {
+    font-size: 1.1em;
+    color: #402E2A;
+}
+
+.popup-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.2s;
+}
+
+.popup-close:hover {
+    color: #000;
+}
+
+/* Animação */
+@keyframes popupAnim {
+    from { transform: scale(0.7); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+/* ======== PRODUTOS (SELECT DO BANCO) ======== */
+.products-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.product-card {
+    background-color: #6b4b3e; /* cor do fundo */
+    border: 4px solid #6b4b3e; /* marrom */
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    width: 250px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: scale(1.05);
+    box-shadow: 4px 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.product-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #3b2a1f;
+}
+
+.product-card img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+}
+
+.product-card p {
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+    color: #333;
+}
+
+.product-card .price {
+    display: block;
+    margin-top: 0.5rem;
+    font-weight: bold;
+    color: #222;
+    font-size: 1rem;
+}
+
+/* =============================================== */
+/* === NOVOS ESTILOS PARA A PÁGINA DO CARRINHO === */
+/* =============================================== */
+
+/* Container principal que centraliza o conteúdo */
+.cart-page-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Container marrom com bordas arredondadas */
+.cart-container {
+    width: 100%;
+    max-width: 800px; /* Largura máxima do container */
+    padding: 40px;
+    background-color: #8f6e5a; /* Cor marrom da imagem */
+    border-radius: 30px; /* Bordas bem arredondadas */
+    text-align: center;
+    color: #000; /* Cor padrão do texto (preto) */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+/* Título "Carrinho" */
+.cart-title {
+    font-size: 2.5em; /* Tamanho grande para o título */
+    font-weight: normal;
+    color: #000;
+    margin: 0 0 30px 0; /* Espaçamento abaixo do título */
+    font-family: 'Antic Didone', serif;
+}
+
+/* Container para um item de produto (imagem + infos) */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 40px; /* Espaço entre a imagem e as informações */
+    margin-bottom: 30px;
+}
+
+/* Caixa branca para a imagem do produto */
+.cart-img-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    flex-shrink: 0; /* Impede que a caixa da imagem encolha */
+}
+
+/* Imagem do produto */
+.cart-img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+/* Container para os botões de informação à direita */
+.cart-info {
+    display: flex;
+    flex-direction: column; /* Botões um em cima do outro */
+    align-items: flex-start; /* Alinha os botões à esquerda */
+    gap: 15px; /* Espaço entre os botões */
+    width: 100%;
+}
+
+/* Estilo dos "botões" brancos (Informações e QTD) */
+.cart-info-box {
+    background: #fff;
+    color: #000;
+    padding: 12px 30px;
+    border-radius: 50px; /* Bordas totalmente arredondadas (formato de pílula) */
+    font-size: 1em;
+    font-weight: bold;
+    text-align: center;
+    width: auto;
+    min-width: 250px; /* Largura mínima para os botões */
+    border: none;
+    font-family: 'Antic Didone', serif;
+}
+
+/* Container para os botões de ação abaixo dos itens */
+.cart-actions {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Botão "Finalizar Compra" */
+.btn-finalizar {
+    background: #fff;
+    color: #000;
+    padding: 12px 40px;
+    border-radius: 50px;
+    font-size: 1.1em;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-finalizar:hover {
+    background-color: #f0f0f0; /* Efeito suave ao passar o mouse */
+}
+
+/* Botão "Termos de privacidade" */
+.privacy {
+    background: #fff;
+    color: #000;
+    padding: 8px 30px;
+    border-radius: 50px;
+    font-size: 0.9em;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.privacy:hover {
+    background-color: #f0f0f0;
+}
+
+/* Link "Voltar para o início" */
+.cart-back {
+    display: block;
+    margin-top: 25px;
+    font-size: 1em;
+    color: #000;
+    text-decoration: underline;
+}
+
+/* Mensagem de carrinho vazio */
+.empty-cart {
+    color: white;
+    font-size: 1.2em;
+    padding: 40px 0;
+}
+
+/* --- Responsividade para Telas Menores (Celulares) --- */
+@media (max-width: 768px) {
+    .cart-item {
+        flex-direction: column; /* Imagem fica em cima das informações */
+        gap: 20px;
+    }
+
+    .cart-info {
+        align-items: center; /* Centraliza os botões */
+        width: 100%;
+    }
+
+    .cart-info-box {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .cart-container {
+        padding: 20px;
+    }
+}
