@@ -1,46 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="login.css"> 
     <title>Login</title>
     <link rel="stylesheet" href="style.css"> 
-    <link rel="icon" href="Brace cup transparente.png" type="image/png">
+    <link rel="icon" href="Brace Cup new logo transparente.png" type="image/png">
 </head>
 <body>
 
-<header>
-        <div class="logo-container">
-            <img src="Brace Cup transparente.png" alt="Logo Brace & Cup" class="logo">
-        </div>
-        <div class="header-text">
-            <h1>Brace & Cups</h1>
-            <p>E-commerce</p>
-    </div>
-</header>
+<?php
+    include 'header.php';
+?>
 
-    <nav>
-        <ul>
-            <li><a href="index.html">Início</a></li>
-            <li><a href="carrinho.html"><img src="carrinho.png" alt="Carrinho" height="25px" width="auto"></a></li>
-        </ul>
-        <ul>
-            <li><a href="cadastro.php">Cadastra-se</a></li>
-        </ul>
-    </nav>
-    <form method="POST" action="insertProduto.php" enctype="multipart/form-data" style="margin-top: 80px;"><br>LOGIN DE CONTA<br><br>
-        <label for ="nome">Usuário:</label>
-        <input type="text" name="nome">
-        <br> <br> <br>
-        <label>Senha: </label>
-        <input type="numeric" name="preco">
-        <br> <br> <br>
-        <button type ="submit" class="btn">Fazer login</button>
-        <br> <br>
-    </form>
-    <footer>
-        <p>&copy; Site produzido pela Brace & Cups. Integrantes: Kaiky Letra, João Guilherme, José Ricardo, Henri Alessandro e Arthur Augusto. Todos os direitos reservados.</p>
-    </footer>
+<main class="main-content">
+    <section class="login-section">
+        <h1 class="login-title">Login de usuário</h1>
+
+        <form method="POST" id="login-form">
+            <input type="email" name="email" placeholder="email" required>
+            <input type="password" name="senha" placeholder="senha" required>
+            <button type="submit" class="btn">Fazer login</button>
+            <a href="esqueci.php">Esqueceu a senha?</a>
+            <a href="cadastro.php">Cadastrar-se</a>
+        </form>
+    </section>
+</main>
+
+<!-- POPUP DE ERRO -->
+<div id="error-popup" class="popup-overlay" style="display:none;">
+    <div class="popup-box">
+        <span class="popup-close" onclick="closePopup()">&times;</span>
+        <h2>⚠ Atenção</h2>
+        <p id="popup-message">Ocorreu um erro inesperado.</p>
+    </div>
+</div>
+
+<?php
+if ($_POST) {
+    include "util.php";
+    $email = $_POST['email'];
+    $senha = $_POST['senha'];
+    $conn = conecta();
+
+    try {
+        $select = $conn->prepare("SELECT id_usuario, nome, senha, admin FROM usuario WHERE email=:email");
+        $select->bindParam(":email", $email);
+        $select->execute();
+        $linha = $select->fetch();
+
+        if ($linha && password_verify($senha, $linha['senha'])) {
+            $_SESSION['statusConectado'] = true;
+            $_SESSION['admin'] = $linha['admin'];
+            $_SESSION['login'] = $linha['nome'];
+            $_SESSION['id_usuario'] = $linha['id_usuario'];
+            header("Location: index.php");
+            exit;
+        } else {
+            $_SESSION['statusConectado'] = false;
+            $_SESSION['admin'] = false;
+            $_SESSION['login'] = "";
+            $_SESSION['erro'] = "Email ou senha incorreta!";
+            header("Location: login.php");
+            exit;
+        }
+
+    } catch (Exception $e) {
+        $_SESSION['erro'] = "Ocorreu um erro no login: " . $e->getMessage();
+        header("Location: login.php");
+        exit;
+    }
+}
+?>
+
+<script>
+    // Mostra o popup se houver erro no PHP
+    <?php
+    if (isset($_SESSION['erro'])) {
+        echo "document.addEventListener('DOMContentLoaded', ()=>{ showPopup(" . json_encode($_SESSION['erro']) . "); });";
+        unset($_SESSION['erro']);
+    }
+    ?>
+
+    // FUNÇÕES DO POPUP
+    function showPopup(message) {
+        const popupOverlay = document.getElementById("error-popup");
+        const popupMessage = document.getElementById("popup-message");
+        popupMessage.textContent = message;
+        popupOverlay.style.display = "flex";
+    }
+
+    function closePopup() {
+        document.getElementById("error-popup").style.display = "none";
+    }
+</script>
+
+<?php include 'footer.php'; ?>
 </body>
 </html>

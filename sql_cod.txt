@@ -1,0 +1,62 @@
+--DB name: LOJA
+
+--codigo SQL:
+
+-- Tabela de usuários
+CREATE TABLE usuario(
+	id_usuario serial PRIMARY KEY,
+	nome varchar(80) NOT NULL,
+	email varchar(100) NOT NULL UNIQUE,
+	senha character varying (255) NOT NULL,
+	telefone character varying (20),
+	admin boolean DEFAULT false,
+	excluido boolean DEFAULT false,
+	data_exclusao timestamp DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabela de produtos
+CREATE TABLE produto(
+	id_produto serial PRIMARY KEY,
+	nome varchar(50),
+	descricao varchar(255),
+	variante varchar(50),
+	cor varchar(50),
+	valor_unitario numeric(12,2),
+	excluido boolean DEFAULT false,
+	data_exclusao timestamp DEFAULT CURRENT_TIMESTAMP,
+	imagem character varying (255)
+);
+
+CREATE TABLE compra(
+	id_compra serial PRIMARY KEY,
+	sessao varchar(100),
+	data timestamp DEFAULT CURRENT_TIMESTAMP,
+	acressimo_total numeric(12,2),
+	fk_produto int,
+	FOREIGN KEY (fk_produto) REFERENCES produto (id_produto),
+	fk_usuario int,
+	FOREIGN KEY (fk_usuario) REFERENCES usuario (id_usuario)
+);
+
+CREATE TABLE compra_produto(
+	fk_produto int,
+	FOREIGN KEY (fk_produto) REFERENCES produto (id_produto),
+	fk_compra int,
+	FOREIGN KEY (fk_compra) REFERENCES compra (id_compra),
+	quantidade smallint,
+	valor_unitario numeric(12,2)
+); 	
+
+CREATE TYPE enum_sessao AS ENUM ('cancelado', 'reservado', 'entregue');
+
+ALTER TABLE compra ADD COLUMN status enum_sessao;
+
+CREATE TABLE entrada(
+	id_entrada serial PRIMARY KEY,
+	fk_produto int,
+	FOREIGN KEY (fk_produto) REFERENCES produto (id_produto),
+	quantidade int,
+	obs text,
+	data_entrada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	custo_unitario numeric(12,2)
+);
