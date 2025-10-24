@@ -24,7 +24,7 @@
         <form method="POST" action="logar.php" id="cadastro-form">
             <input type="text" name="nome" placeholder="nome" required>
             <input type="email" name="email" placeholder="email" required>
-            <input type="tel" name="telefone" placeholder="Telefone" required>
+            <input type="tel" name="telefone" placeholder="Telefone">
             <input type="password" name="senha" id="senha" placeholder="senha" required>
             <input type="password" name="confirmar_senha" id="confirmar_senha" placeholder="confirmar a senha" required>
             <button type="submit" class="btn">Confirmar Cadastro</button>

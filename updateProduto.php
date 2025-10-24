@@ -5,8 +5,7 @@
     $varSQL = "UPDATE produto
                 SET nome = :nome, descricao = :descricao, variante = :variante, 
                 cor = :cor, valor_unitario = :valor_unitario,
-                excluido = :excluido,
-                data_exclusao = :data_exclusao, imagem = :imagem
+                imagem = :imagem
                 WHERE id_produto = :id";
     
     $update = $conn->prepare($varSQL);
@@ -16,8 +15,6 @@
     $update->bindParam(':variante', $_POST['variante']);
     $update->bindParam(':cor', $_POST['cor']);
     $update->bindParam(':valor_unitario', $_POST['valor_unitario']);
-    $update->bindParam(':excluido', $_POST['excluido']);
-    $update->bindParam(':data_exclusao', $_POST['data_exclusao']);
 
     $nomeSanitizado = preg_replace('/[^A-Za-z0-9]/', '', $_POST['nome']); // remove espaços/acentos
     $varExtensaoPadrao = 'jpg';

@@ -44,7 +44,7 @@ if ($_POST) {
     $conn = conecta();
 
     try {
-        $select = $conn->prepare("SELECT nome, senha, admin FROM usuario WHERE email=:email");
+        $select = $conn->prepare("SELECT id_usuario, nome, senha, admin FROM usuario WHERE email=:email");
         $select->bindParam(":email", $email);
         $select->execute();
         $linha = $select->fetch();
@@ -53,6 +53,7 @@ if ($_POST) {
             $_SESSION['statusConectado'] = true;
             $_SESSION['admin'] = $linha['admin'];
             $_SESSION['login'] = $linha['nome'];
+            $_SESSION['id_usuario'] = $linha['id_usuario'];
             header("Location: index.php");
             exit;
         } else {

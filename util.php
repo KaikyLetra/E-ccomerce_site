@@ -3,7 +3,7 @@
     function conecta($params = "")
     {
         if ($params == "") 
-            $params = "pgsql:host=localhost;port=5432;dbname=LOJA;user=postgres;password=postgres";
+            $params = "pgsql:host=projetoscti.com.br;port=54432;dbname=eq4.ini2b;user=eq4.ini2b;password=eq42b555";
     
         try {
             $varConn = new PDO($params);

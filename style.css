@@ -14,16 +14,78 @@ body {
 }
 
 footer {
-    background-color: #8f6e5a;
-    text-align: center;
+    background-color: #8f6e5a; /* mantém sua cor original */
     color: #f0f0f0;
-    padding: 20px 0;
-
-    position: relative;
-    width: 100vw; /* 100% da largura da tela (Viewport Width) */
-    left: 50%;
-    transform: translateX(-50%);
+    font-family: 'Poppins', sans-serif;
+    padding: 40px 0 20px 0;
+    text-align: left;
+    width: 100%;
 }
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 220px;
+    margin: 10px 20px;
+}
+
+.footer-section h3 {
+    color: #f0f0f0;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.footer-section p,
+.footer-section a,
+.footer-section li {
+    color: #f0f0f0;
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section a:hover {
+    text-decoration: underline;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.social-icons img {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.2s ease;
+}
+
+.social-icons img:hover {
+    transform: scale(1.1);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    margin-top: 30px;
+    padding-top: 15px;
+    font-size: 13px;
+}
+
 
 
 .container {
@@ -424,6 +486,7 @@ body.sobre-nos-body {
     justify-content: flex-start;
     align-items: flex-start;
     gap: 50px;
+    flex-wrap: wrap;
     max-width: 1200px;
     padding: 20px;
 }
@@ -436,6 +499,9 @@ body.sobre-nos-body {
     flex: 0 0 200px; /* Reduzindo a largura fixa para 200px */
     text-align: center;
     color: #402E2A;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     /* Adicionado margin-right para afastar um pouco mais do carrossel, se desejar */
     /* margin-right: 30px; */ 
 }
@@ -748,7 +814,7 @@ body.sobre-nos-body {
     margin: 30px 0;     /* espaçamento em cima e embaixo */
 }
 
-/* Container do carrinho */
+/* Container do carrinho (Estilos antigos que serão substituídos abaixo, mas mantidos para compatibilidade) */
 .cart-container {
     width: 90%;
     max-width: 900px;
@@ -826,6 +892,22 @@ body.sobre-nos-body {
     flex: 0 0 auto;
 }
 
+/* Correção no CSS para o botão de QTD */
+.cart-info-box.qtd-box { /* Nova classe para diferenciar o botão de QTD */
+    display: flex;
+    justify-content: space-between; /* Espaça os elementos */
+    align-items: center;
+    width: 90%; /* Limita a largura do container QTD */
+    max-width: 300px;
+    margin: 0 auto; /* Centraliza a caixa QTD */
+}
+
+.cart-info-box.qtd-box .btn-comum {
+    padding: 5px 10px;
+    font-size: 0.8em;
+    flex-shrink: 0; /* Impede que o botão encolha */
+}
+
 .btn-remove {
     padding: 8px 14px;
     border: none;
@@ -858,7 +940,7 @@ body.sobre-nos-body {
     font-weight: bold;
 }
 
-/* Botão finalizar */
+/* Botão finalizar (estilo antigo) */
 .btn-finalizar {
     display: inline-block;
     margin: 20px auto;
@@ -872,6 +954,27 @@ body.sobre-nos-body {
     border: none;
     cursor: pointer;
     transition: background 0.3s;
+    margin-left: 270px;
+}
+
+.btn-limpar {
+    display: inline-block;
+    margin: 20px auto;
+    padding: 12px 30px;
+    background: white;
+    color: red;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-left: 80px;
+}
+
+.btn_carrinho{
+    text-align: center;
 }
 
 .btn-finalizar:hover {
@@ -1050,11 +1153,13 @@ body.sobre-nos-body {
     }
 
     /* --- Responsividade para a Página do Carrinho --- */
+    /* *** ATUALIZADO: Usando 95% e impedindo vazamento *** */
     .cart-container {
-        width: 100%;
+        width: 95%; /* Aumenta para usar mais a tela em mobile */
+        max-width: 100%; /* Permite que ele use toda a largura disponível */
         padding: 20px;
-        margin: 20px 0;
-        box-sizing: border-box; /* Garante que padding não estoure a largura */
+        margin: 20px auto;
+        box-sizing: border-box; 
     }
 
     .cart-title {
@@ -1063,43 +1168,61 @@ body.sobre-nos-body {
     }
 
     .cart-item {
-        flex-direction: column; /* Empilha os itens verticalmente: imagem em cima, info embaixo */
+        flex-direction: column; /* Imagem fica em cima das informações */
         align-items: center;    /* Centraliza os itens empilhados */
-        gap: 15px;              /* Reduz o espaço entre a imagem e as informações */
+        gap: 20px;              
+        margin-bottom: 25px; /* Reduz margem inferior */
     }
 
     .cart-img-box {
-        flex-basis: auto; /* Remove a largura fixa da caixa da imagem */
-        padding: 10px;
+        flex-basis: auto; 
+        padding: 15px; /* Reduz padding da caixa da imagem */
     }
 
     .cart-img {
-        width: 150px; /* Reduz o tamanho da imagem do produto */
+        width: 120px; /* Reduz o tamanho da imagem do produto */
+        height: 120px;
     }
 
     .cart-info {
-        width: 100%; /* Faz a seção de informações ocupar toda a largura */
+        width: 90%; /* Limita a largura do bloco de info no mobile */
+        align-items: center; /* Centraliza os botões */
+        max-width: 300px;
     }
 
     .cart-info-box {
-        min-width: unset; /* Remove a largura mínima que causa problemas no mobile */
-        width: 90%;
+        min-width: unset; /* Remove a largura mínima que causa problemas */
+        width: 100%; /* Usa 100% do .cart-info */
         margin-left: auto;
         margin-right: auto;
-        font-size: 15px;
+        font-size: 0.9em; /* Reduz a fonte */
+        padding: 10px 20px;
+    }
+    
+    /* Ajuste específico dos botões de quantidade (+ / -) */
+    .cart-info-box a.btn-comum {
+        padding: 4px 8px; /* Reduz o tamanho dos botões +/- em mobile */
+        font-size: 0.7em;
     }
 
     .btn-finalizar {
         padding: 10px 25px;
         font-size: 15px;
     }
+    
+    /* Agrupamento de botões de ação final */
+    .cart-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .cart-actions .btn-comum, .cart-actions .btn-finalizar, .cart-actions .btn-limpar {
+        width: 100%; 
+        max-width: 250px; 
+        margin: 0 auto;
+    }
 
     /* --- RESPONSIVIDADE DEFINITIVA PARA TABELAS (LAYOUT DE CARDS) --- */
-
-/* Aplica o estilo a qualquer tabela com a classe .tabela-responsiva */
-/* --- RESPONSIVIDADE DEFINITIVA PARA TABELAS (LAYOUT DE CARDS COM FONTE REDUZIDA) --- */
-
-/* Aplica o estilo a qualquer tabela com a classe .tabela-responsiva */
+    /* ... (Mantenha as regras de tabela existentes) ... */
     .tabela-responsiva {
         border: none;
         box-shadow: none;
@@ -1252,7 +1375,7 @@ body.sobre-nos-body {
     margin-bottom: 0.8rem;
     font-weight: bold;
     text-transform: uppercase;
-    color: #3b2a1f;
+    color: white;
 }
 
 .product-card img {
@@ -1265,7 +1388,7 @@ body.sobre-nos-body {
 .product-card p {
     font-size: 0.9rem;
     margin: 0.5rem 0;
-    color: #333;
+    color: white;
 }
 
 .product-card .price {
@@ -1277,38 +1400,40 @@ body.sobre-nos-body {
 }
 
 /* =============================================== */
-/* === NOVOS ESTILOS PARA A PÁGINA DO CARRINHO === */
+/* === ESTILOS E CORREÇÕES PARA A PÁGINA DO CARRINHO === */
 /* =============================================== */
 
 /* Container principal que centraliza o conteúdo */
 .cart-page-content {
     display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 40px 20px;
+    align-items: center; /* Alinha no topo em telas menores */
+    padding: 20px;
     width: 100%;
     box-sizing: border-box;
+    min-height: 80vh; /* Garante que o conteúdo ocupe a tela */
 }
 
 /* Container marrom com bordas arredondadas */
 .cart-container {
     width: 100%;
-    max-width: 800px; /* Largura máxima do container */
-    padding: 40px;
-    background-color: #8f6e5a; /* Cor marrom da imagem */
-    border-radius: 30px; /* Bordas bem arredondadas */
+    max-width: 600px;
+    padding: 30px;
+    background-color: #8f6e5a; 
+    border-radius: 30px; 
     text-align: center;
-    color: #000; /* Cor padrão do texto (preto) */
+    color: #000; 
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
     box-sizing: border-box;
+    margin: 20px 0;
 }
 
 /* Título "Carrinho" */
 .cart-title {
-    font-size: 2.5em; /* Tamanho grande para o título */
+    font-size: 2.5em; 
     font-weight: normal;
     color: #000;
-    margin: 0 0 30px 0; /* Espaçamento abaixo do título */
+    margin: 0 0 30px 0; 
     font-family: 'Antic Didone', serif;
 }
 
@@ -1316,90 +1441,107 @@ body.sobre-nos-body {
 .cart-item {
     display: flex;
     align-items: center;
-    gap: 40px; /* Espaço entre a imagem e as informações */
+    justify-content: center;
+    gap: 30px; 
     margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(0,0,0,0.1); /* Separador sutil */
+}
+/* Remove a borda do último item para não ficar sobrando */
+.cart-item:last-of-type {
+    border-bottom: none;
+    margin-bottom: 10px;
 }
 
 /* Caixa branca para a imagem do produto */
 .cart-img-box {
     background: #fff;
     border-radius: 20px;
-    padding: 20px;
-    flex-shrink: 0; /* Impede que a caixa da imagem encolha */
+    padding: 10px;
+    flex-shrink: 0;
+    width: 120px;  /* Tamanho fixo para consistência */
+    height: 120px; /* Tamanho fixo para consistência */
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* Imagem do produto */
 .cart-img {
-    width: 150px;
-    height: 150px;
+    max-width: 100%;
+    max-height: 100%;
     object-fit: contain;
 }
 
 /* Container para os botões de informação à direita */
 .cart-info {
     display: flex;
-    flex-direction: column; /* Botões um em cima do outro */
-    align-items: flex-start; /* Alinha os botões à esquerda */
-    gap: 15px; /* Espaço entre os botões */
+    flex-direction: column; 
+    align-items: center; 
+    gap: 15px; 
     width: 100%;
+    max-width: 250px;
 }
 
 /* Estilo dos "botões" brancos (Informações e QTD) */
 .cart-info-box {
     background: #fff;
     color: #000;
-    padding: 12px 30px;
-    border-radius: 50px; /* Bordas totalmente arredondadas (formato de pílula) */
+    padding: 12px 20px; /* Padding ajustado */
+    border-radius: 50px; 
     font-size: 1em;
     font-weight: bold;
     text-align: center;
-    width: auto;
-    min-width: 250px; /* Largura mínima para os botões */
+    width: 100%; 
+    min-width: unset; /* Garante que a regra do inline style seja removida */
     border: none;
     font-family: 'Antic Didone', serif;
+    box-sizing: border-box;
+    display: flex; /* Adicionado para centralizar conteúdo interno */
+    align-items: center; /* Adicionado para centralizar conteúdo interno */
+    justify-content: space-around; /* Adicionado para espaçar itens (como no QTD) */
 }
 
 /* Container para os botões de ação abaixo dos itens */
 .cart-actions {
-    margin-top: 30px;
+    margin-top: 20px;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap; /* Permite que os botões quebrem a linha */
+    justify-content: center; /* Centraliza os botões */
     align-items: center;
     gap: 15px;
 }
 
-/* Botão "Finalizar Compra" */
-.btn-finalizar {
-    background: #fff;
-    color: #000;
-    padding: 12px 40px;
+/* Botões (regras unificadas para evitar repetição) */
+.btn-finalizar, .btn-comum, .privacy {
+    padding: 12px 30px;
     border-radius: 50px;
-    font-size: 1.1em;
     font-weight: bold;
     text-decoration: none;
     border: none;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s, transform 0.2s;
+}
+.btn-finalizar:hover, .btn-comum:hover, .privacy:hover {
+    transform: translateY(-2px);
 }
 
-.btn-finalizar:hover {
-    background-color: #f0f0f0; /* Efeito suave ao passar o mouse */
-}
-
-/* Botão "Termos de privacidade" */
-.privacy {
+.btn-finalizar {
     background: #fff;
     color: #000;
-    padding: 8px 30px;
-    border-radius: 50px;
-    font-size: 0.9em;
-    font-weight: bold;
-    text-decoration: none;
-    transition: background-color 0.3s;
+    font-size: 1.1em;
 }
-
-.privacy:hover {
-    background-color: #f0f0f0;
+.btn-comum {
+    background: #d1b1a7; /* Cor mais suave para combinar */
+    color: #402E2A;
+    font-size: 1em;
+}
+.privacy {
+    background: transparent;
+    color: #000;
+    font-size: 0.9em;
+    text-decoration: underline;
+    padding: 8px 20px;
 }
 
 /* Link "Voltar para o início" */
@@ -1418,24 +1560,95 @@ body.sobre-nos-body {
     padding: 40px 0;
 }
 
-/* --- Responsividade para Telas Menores (Celulares) --- */
+
+/* =============================================== */
+/* ===     INÍCIO DA SEÇÃO DE RESPONSIVIDADE     === */
+/* =============================================== */
+
 @media (max-width: 768px) {
+
+    .cart-container {
+        /* O container marrom ocupa a tela toda, sem bordas arredondadas e menos padding */
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
     .cart-item {
-        flex-direction: column; /* Imagem fica em cima das informações */
-        gap: 20px;
+        /* A MÁGICA: O layout do item muda de linha para coluna */
+        flex-direction: column;
+        gap: 15px; /* Espaçamento menor entre a imagem e as infos */
     }
 
     .cart-info {
-        align-items: center; /* Centraliza os botões */
+        /* A área de informações agora pode usar a largura total disponível */
+        max-width: 100%;
+    }
+
+    .cart-actions {
+        /* Garante que os botões usem a largura total e fiquem bem empilhados */
+        flex-direction: column;
         width: 100%;
     }
 
-    .cart-info-box {
-        width: 100%;
-        min-width: 0;
+    .btn-finalizar, .btn-comum {
+        width: 100%; /* Botões ocupam a largura toda */
+        box-sizing: border-box;
+    }
+}
+
+.imagem-index{
+    width: 436px;
+    height: 293px;
+    object-fit: cover;
+}
+
+.mvv {
+    gap: 60px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    background-color: #d1b1a7;
+    border-radius: 15px;
+    padding: 20px;
+    
+  }
+  
+  .mvv-item {
+    width: 350px;
+  }
+
+  .mvv-item ul {
+    list-style-position: inside;
+    padding-left: 0;
+    margin: 0;
+    text-align: left;
+    margin-left: 40px;
+  }
+
+  .mvv-item li {
+    margin-bottom: 8px;
+  }
+
+  aside.mvv{
+    flex: 1;
+    margin-left: 50px;
+  }
+
+  
+/* Responsividade */
+@media (max-width: 768px) {
+    .mvv {
+        flex-direction: column;
+        align-items: center;
+        padding: 15px 10px;
+        gap: 15px;
     }
 
-    .cart-container {
-        padding: 20px;
+    .mvv-item {
+        width: 100%;
+        max-width: 400px;
     }
 }

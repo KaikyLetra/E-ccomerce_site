@@ -54,13 +54,13 @@ $usuarios = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <tbody>
                 <?php foreach ($usuarios as $user): ?>
                     <tr>
-                        <td data-label="ID"><?= $user['id_usuario'] ?></td>
-                        <td data-label="Nome"><?= htmlspecialchars($user['nome']) ?></td>
-                        <td data-label="Email"><?= htmlspecialchars($user['email']) ?></td>
-                        <td data-label="Telefone"><?= htmlspecialchars($user['telefone']) ?></td>
-                        <td data-label="Admin"><?= htmlspecialchars($user['admin']) ?></td>
-                        <td data-label="Excluído"><?= htmlspecialchars($user['excluido']) ?></td>
-                        <td data-label="Data Exclusão"><?= htmlspecialchars($user['data_exclusao']) ?></td>
+                        <td data-label="ID" style="font-weight: bold;"><?= $user['id_usuario'] ?></td>
+                        <td data-label="Nome" style="font-weight: bold;"><?= htmlspecialchars($user['nome']) ?></td>
+                        <td data-label="Email" style="font-weight: bold;"><?= htmlspecialchars($user['email']) ?></td>
+                        <td data-label="Telefone" style="font-weight: bold;"><?= htmlspecialchars($user['telefone']) ?></td>
+                        <td data-label="Admin" style="font-weight: bold;"><?= htmlspecialchars($user['admin']) ?></td>
+                        <td data-label="Excluído" style="font-weight: bold;"><?= htmlspecialchars($user['excluido']) ?></td>
+                        <td data-label="Data Exclusão" style="font-weight: bold;"><?= htmlspecialchars($user['data_exclusao']) ?></td>
                         <td class="acoes" data-label="Ações">
                             <a href="alterarUsuario.php?id=<?= $user['id_usuario'] ?>" class="btn-edit">Editar</a>
                             <a href="deleteUsuario.php?id=<?= $user['id_usuario'] ?>" class="btn-delete" onclick="return confirm('Tem certeza?')">Excluir</a>

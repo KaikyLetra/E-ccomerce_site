@@ -57,7 +57,7 @@
             $html="<h4>Redefinir sua senha</h4><br>
                   <b>Oi $nome</b>, <br>
                   Clique no link para redefinir sua senha:<br>
-                  http://localhost:3000/redefinir.php?token=$token";
+                  http://$seusite.projetoscti.com.br/redefinir.php?token=$token";
             
             // guarda o email pra recuperar a senha em redefinir.php
             $_SESSION["email"] = $email;

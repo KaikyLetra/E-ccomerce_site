@@ -14,10 +14,10 @@
 
     <main class="main-content">
         <section class="help-section">
-            <p class="help-intro">
+            <h1 class="help-intro" style="font-size: 25px;">
                 Caso tenha dúvidas ou tenha encontrado problemas com o site/produto, nos contate
                 (via email):
-            </p>
+            </h1>
             <div class="contact-list">
                 <div class="contact-item">
                     <span class="contact-name">Arthur Roversi:</span>

@@ -28,7 +28,7 @@
                 <input type="text" name="variante" placeholder="Variante" required>
                 <input type="text" name="cor" placeholder="Cor" required>
                 <input type="number" step="0.01" name="valor_unitario" placeholder="Valor Unitário" required>
-                <input type="file" name="imagem" accept="image/*" required>
+                <input type="file" name="imagem" accept="image/*">
                 <button type="submit" class="btn">Adicionar produto</button>
             </form>
         </section>

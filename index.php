@@ -21,14 +21,14 @@
             <div class="product-item">
                 <h2>Canecas</h2>
                 <a href="canecas.php" class="product-image">
-                    <img src="imagens/canecas/canecas.jpeg" alt="Imagem de Canecas">
+                    <img src="imagens/canecas/Caneca generica.jpg" alt="Imagem de Canecas" class="imagem-index">
                 </a>
             </div>
 
             <div class="product-item">
                 <h2>Pulseiras</h2>
                 <a href="pulseiras.php" class="product-image">
-                    <img src="imagens/pulseiras/pulseiras.jpg" alt="Imagem de Pulseiras">
+                    <img src="imagens/pulseiras/pulseiras.jpg" width="436" height="293" alt="Imagem de Pulseiras">
                 </a>
             </div>
         </section>

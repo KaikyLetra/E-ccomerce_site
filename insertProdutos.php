@@ -36,11 +36,12 @@ ini_set('display_errors',1);
       
               } else { 
                 echo "nao deu certo";
+                exit;
               }
 
-              exit;                    
+              //exit;                    
         }
     }
     
-    //header("Location: produtos.php");
+    header("Location: produtos.php");
 ?>

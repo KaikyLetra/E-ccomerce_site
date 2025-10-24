@@ -12,6 +12,7 @@
     unset($_SESSION['statusConectado']);
     unset($_SESSION['login']);
     unset($_SESSION['admin']);
-
+    session_destroy();
+    setcookie("PHPSESSID", "", time() - 3600, "/"); 
 
 ?>

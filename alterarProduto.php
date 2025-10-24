@@ -49,8 +49,6 @@
                 <input type='text' name='variante' value='<?php echo $variante; ?>' placeholder="variante">
                 <input type='text' name='cor' value='<?php echo $cor; ?>' placeholder="cor">
                 <input type='numeric' setp="0.01" name='valor_unitario' value='<?php echo $valor_unitario; ?>' placeholder="valor unitário">
-                <input type="number" name="excluido" min="0" max="1" value='<?php echo $excluido; ?>' placeholder="excluido (0 ou 1)" required>
-                <input type="date" name="data_exclusao" value="<?php echo $data_exclusao; ?>" placeholder="data de exclusão" required>
                 <input type="file" name="imagem" accept="image/*" value="<?php echo $imagem ?>" placeholder="Imagem" required>
                 <button type="submit" class="btn">Salvar Alterações</button>
             </form>

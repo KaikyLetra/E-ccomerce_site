@@ -19,6 +19,8 @@
 
         $select->execute();
 
+        $idUsuario = $conn->lastInsertId();
+        
         if ( $_POST ) {
             session_start();
 
@@ -34,12 +36,15 @@
             $senha   = $_POST['senha'];
 
             $select->execute();
+
+            
             $linha = $select->fetch();
             
             if ( password_verify($senha,$linha['senha']) ) {
                 $_SESSION['statusConectado'] = true;
                 $_SESSION['admin'] = $linha['admin'];
                 $_SESSION['login'] = $linha['nome'];
+                $_SESSION['id_usuario'] = $idUsuario;
             } else {
                 $_SESSION['statusConectado'] = false;
                 $_SESSION['admin'] = false;

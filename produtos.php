@@ -57,16 +57,16 @@ $produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <td hidden><?= $nomeSanitizado = preg_replace('/[^A-Za-z0-9]/', '', $produto['nome']); // remove espaços/acentos
                                         $varExtensaoPadrao = 'jpg';
                                         $id = $produto['id_produto'];
-                                        $imagem = "imagens/produtos/".$nomeSanitizado.$id.".".$varExtensaoPadrao;;?></td>
-                        <td><?= htmlspecialchars($produto['id_produto']) ?></td>
-                        <td><?= htmlspecialchars($produto['nome']) ?></td>
-                        <td><?= htmlspecialchars($produto['descricao']) ?></td>
-                        <td><?= htmlspecialchars($produto['variante']) ?></td>
-                        <td><?= htmlspecialchars($produto['cor']) ?></td>
-                        <td><?= htmlspecialchars($produto['valor_unitario']) ?></td>
-                        <td><?= htmlspecialchars($produto['excluido']) ?></td>
-                        <td><?= htmlspecialchars($produto['data_exclusao']) ?></td>
-                        <td><img src='<?= $imagem?>' width=80></td>
+                                        $imagem = $imagem = $produto['imagem'];?></td>
+                        <td style="font-weight: bold;"><?= htmlspecialchars($produto['id_produto']) ?></td>
+                        <td style="font-weight: bold;"><?= htmlspecialchars($produto['nome']) ?></td>
+                        <td style="font-weight: bold;"><?= htmlspecialchars($produto['descricao']) ?></td>
+                        <td style="font-weight: bold;"><?= htmlspecialchars($produto['variante']) ?></td>
+                        <td style="font-weight: bold;"><?= htmlspecialchars($produto['cor']) ?></td>
+                        <td style="font-weight: bold;"><?= htmlspecialchars($produto['valor_unitario']) ?></td>
+                        <td style="font-weight: bold;"><?= htmlspecialchars($produto['excluido']) ?></td>
+                        <td style="font-weight: bold;"><?= htmlspecialchars($produto['data_exclusao']) ?></td>
+                        <td style="font-weight: bold;"><img src='<?= $imagem?>' width=80></td>
                         <td class="acoes">
                             <a href="alterarProduto.php?id=<?= $produto['id_produto'] ?>" class="btn-edit">Editar</a>
                             <a href="deleteProduto.php?id=<?= $produto['id_produto'] ?>" class="btn-delete" onclick="return confirm('Tem certeza?')">Excluir</a>

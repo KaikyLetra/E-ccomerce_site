@@ -21,6 +21,7 @@
                     echo "<a href='index.php'>Início</a>
                         <a href='sobreNos.php'>Sobre nós</a>
                         <a href='ajuda.php'>Ajuda</a>
+                        <a href='compras.php'>Compras</a>
                         <a href='carrinho.php' class='cart-icon'>
                         <img src='imagens/styles/carrinho.png' alt='Carrinho' height='30px' width='auto'></a>
                         <a href='logout.php'>Logout</a>";
